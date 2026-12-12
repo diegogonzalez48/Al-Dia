@@ -81,6 +81,8 @@
 | Python 3.9 · 3.10 | oct. 2025 · oct. 2026 | |
 | Node.js 18 · 20 | abr. 2025 · 30/4/2026 | |
 | PHP 8.1 | 31/12/2025 | |
+| **.NET 8** (LTS) · **.NET 9** | **10/11/2026** | Windows Update instala aún el último parche (8.0.34); pasar a **.NET 10 LTS** (hasta nov. 2028) |
+| Visual C++ 2005 · 2008 · 2010 Redistributable | 2016 · 2018 · 2020 | Los dejan instalados programas antiguos; si nada los usa, desinstálalos |
 
 !!! warning "Un equipo muerto no se «arregla» actualizando"
     Por muchas veces que pulses *Buscar actualizaciones*, no llegará nada. Opciones, de mejor a peor:
