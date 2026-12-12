@@ -27,7 +27,10 @@ powershell -ExecutionPolicy Bypass -File .\Inventario-Actualizaciones.ps1
 # Defender
 Update-MpSignature
 
-# Programas y Store
+# Microsoft Store y sus apps (winget no actualiza la mayoría)
+start ms-windows-store://downloadsandupdates   # «Obtener actualizaciones»; o: store updates
+
+# Programas de terceros
 winget source update
 winget upgrade
 winget upgrade --all --accept-package-agreements --accept-source-agreements

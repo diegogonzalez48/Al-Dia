@@ -2,7 +2,8 @@
 
 !!! abstract "En 1 minut"
     Windows Update cobreix el sistema, Defender, controladors i (si ho actives) Office. **No** cobreix la
-    majoria de programes de tercers: per a això hi ha `winget`, que també actualitza la Microsoft Store.
+    majoria de programes de tercers (per a això hi ha `winget`) ni les apps de la **Microsoft Store**, que
+    s'actualitzen des de la mateixa Store o amb la seva ordre `store`.
     Revisa la versió (24H2 Home/Pro ja és morta), els reinicis pendents i els certificats de Secure Boot
     del 2023.
 
@@ -15,11 +16,35 @@
 | Defender: signatures, motor i plataforma | Windows Update / Defender | `Update-MpSignature` |
 | Controladors i firmware | Windows Update (opcionals) o eina del fabricant | Configuració → Opcions avançades → Actualitzacions opcionals |
 | Office (Microsoft 365 Apps) | Click-to-Run, pel seu compte | Fitxer → Compte → Opcions d'actualització |
-| Apps de la Store | Microsoft Store | `winget upgrade --source msstore` |
+| **Microsoft Store i les seves apps** (Fotos, Calculadora, Bloc de notes, Terminal, **App Installer = winget**...) | Microsoft Store | Store → Biblioteca → **Obtén actualitzacions** · `store updates` (Store CLI, 2026) · winget **no** actualitza la majoria d'apps instal·lades des de la Store |
 | Programes de tercers | **winget** (o Chocolatey/Scoop) | `winget upgrade --all` |
 | WSL (nucli de Linux) | Microsoft Store / `wsl` | `wsl --update` **només si WSL ja està instal·lat** (en un equip sense WSL, l'instal·la i activa la Plataforma de màquina virtual); a dins, `apt`/`dnf` |
 | Mòduls de PowerShell | PowerShell Gallery | `Update-Module` (o `Update-PSResource` a PowerShell 7.4+) |
 | Edge, WebView2, .NET, Visual C++ | Windows Update / winget | `winget upgrade --all` |
+
+## Microsoft Store i les seves apps
+
+Les apps de la Store (inclosa la Store mateixa i **App Installer, que és el que porta winget**) s'actualitzen
+soles si està activat **Store → el teu perfil → Configuració → Actualitzacions d'aplicacions**. Si no, o
+per forçar-ho:
+
+```powershell
+start ms-windows-store://downloadsandupdates   # obre «Baixades i actualitzacions»: prem «Obtén actualitzacions»
+store                                          # Store CLI (Windows 11, 2026): mostra les ordres
+store updates                                  # cerca i instal·la actualitzacions de les apps de la Store
+```
+
+!!! info "Per a scripts i equips gestionats (administrador)"
+    Aquest mètode de gestió (MDM) demana a la Store que cerqui i instal·li actualitzacions sense obrir-la.
+    Només funciona si les actualitzacions automàtiques de la Store estan activades:
+    ```powershell
+    Get-CimInstance -Namespace 'root\cimv2\mdm\dmmap' -ClassName 'MDM_EnterpriseModernAppManagement_AppManagement01' |
+        Invoke-CimMethod -MethodName UpdateScanMethod
+    ```
+
+!!! warning "Si la Store no s'actualitza, winget tampoc"
+    winget ve dins d'*App Installer*, que és una app de la Store. Amb les actualitzacions de la Store
+    desactivades, winget es queda vell (i amb ell, les seves correccions de seguretat).
 
 ## winget, a fons
 
@@ -96,8 +121,9 @@ Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -Ignore
 
 ## Autoavaluació
 
-??? question "1. Quina ordre actualitza els programes de tercers *i* les apps de la Store?"
-    `winget upgrade --all` (la Store és una font de winget, `msstore`).
+??? question "1. Amb `winget upgrade --all` queden al dia les apps de la Microsoft Store?"
+    No del tot: winget actualitza els programes de tercers, però la majoria d'apps instal·lades des de la
+    Store s'actualitzen des de la Store («Obtén actualitzacions») o amb `store updates`.
 
 ??? question "2. Com saps si un Windows té el certificat *Windows UEFI CA 2023*?"
     Amb `Get-SecureBootUEFI db` en una consola d'administrador, buscant el text del certificat.

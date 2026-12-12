@@ -29,7 +29,10 @@
     Start-Process 'ms-settings:windowsupdate-action'
     # 2. Firmas de Defender
     Update-MpSignature
-    # 3. Programas y apps de la Microsoft Store
+    # 3a. Microsoft Store y sus apps (incluido App Installer, que es el que trae winget)
+    start ms-windows-store://downloadsandupdates   # pulsa «Obtener actualizaciones»
+    #     o, en Windows 11 con la Store CLI:  store updates
+    # 3b. Programas de terceros con winget
     #    Si un paquete se queda colgado (p. ej. Windows ADK): Ctrl+C y «winget pin add --id <Id>»
     winget upgrade --all --accept-package-agreements --accept-source-agreements
     # 4. WSL, SOLO si ya está instalado: «wsl --update» a secas lo INSTALA en un equipo sin WSL

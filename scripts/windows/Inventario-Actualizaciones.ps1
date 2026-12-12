@@ -155,8 +155,18 @@ if (Get-Module -ListAvailable Microsoft.WinGet.Client) {
     $salida = winget upgrade --include-unknown --accept-source-agreements --disable-interactivity 2>$null
     $linea = ($salida | Select-String -Pattern '^-{10,}' | Select-Object -First 1)
     $n = if ($linea) { @($salida | Select-Object -Skip ($linea.LineNumber) | Where-Object { $_ -match '\S' -and $_ -notmatch 'upgrades? available|actualizaci|actualitzaci' }).Count } else { 0 }
-    if ($n -gt 0) { Pend 'winget' "$n paquetes (incluidos los de la Store): winget upgrade --all" } else { Ok 'winget' 'todo al día' }
+    if ($n -gt 0) { Pend 'winget' "$n paquetes: winget upgrade --all" } else { Ok 'winget' 'todo al día' }
 } else { Aviso 'winget' 'no instalado (App Installer de la Microsoft Store)' }
+
+# Microsoft Store: la mayoría de sus apps (y App Installer, que trae winget) NO las actualiza winget.
+# AutoDownload: 2 = desactivado, 4 = activado (directiva de empresa o ajuste del usuario)
+$pol = Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\WindowsStore' -ErrorAction SilentlyContinue
+$aj  = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsStore\WindowsUpdate' -ErrorAction SilentlyContinue
+$auto = if ($pol -and $pol.PSObject.Properties['AutoDownload']) { $pol.AutoDownload } elseif ($aj -and $aj.PSObject.Properties['AutoDownload']) { $aj.AutoDownload } else { 4 }
+if ($auto -eq 2) { Aviso 'Microsoft Store' 'actualizaciones automáticas DESACTIVADAS: Store → Biblioteca → Obtener actualizaciones (o «store updates»)' }
+else { Ok 'Microsoft Store' 'actualización automática de apps activada' }
+$ai = Get-AppxPackage Microsoft.DesktopAppInstaller -ErrorAction SilentlyContinue
+if ($ai) { Ok 'App Installer (winget)' "versión $($ai.Version) (se actualiza desde la Store)" }
 
 $c2r = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Office\ClickToRun\Configuration' -ErrorAction SilentlyContinue
 if ($c2r) {
