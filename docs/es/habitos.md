@@ -76,7 +76,8 @@
     - Router: hazlo **por cable**, no por Wi-Fi, y guarda antes la configuración.
     - En el trabajo, **no lo hagas por tu cuenta**: avisa a soporte técnico.
 
-    Más detalle en [Firmware y Secure Boot](especialistas/firmware.md).
+    Más detalle en [Firmware y Secure Boot](especialistas/firmware.md). El resto de avisos (copias,
+    actualizaciones falsas, llamadas de «soporte técnico», retirar un aparato) está en [Avisos](avisos.md).
 
 ## Revisión mensual (10 minutos)
 

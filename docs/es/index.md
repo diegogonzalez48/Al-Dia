@@ -17,7 +17,7 @@ de aplicaciones, los paquetes de Python, las extensiones del navegador, el route
 | 🔴 **3 · Especialista** | Administradores de sistemas y ciberseguridad | Firmware y Secure Boot, capas ocultas, proceso de parcheo profesional, laboratorios y scripts | 8–12 h |
 
 ```text
- 🟢 Por qué ─► Hábitos ─► Ciclo de vida
+ 🟢 Por qué ─► Hábitos ─► Avisos ─► Ciclo de vida
                               │
  🟡 Mapa de capas ─► Windows · Ubuntu · AlmaLinux · macOS · iPhone · Android · Samsung
                               │

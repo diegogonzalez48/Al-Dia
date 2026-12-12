@@ -76,7 +76,8 @@
     - Encaminador: fes-ho **per cable**, no per Wi-Fi, i desa abans la configuració.
     - A la feina, **no ho facis pel teu compte**: avisa el suport tècnic.
 
-    Més detall a [Firmware i Secure Boot](especialistes/firmware.md).
+    Més detall a [Firmware i Secure Boot](especialistes/firmware.md). La resta d'avisos (còpies,
+    actualitzacions falses, trucades de «suport tècnic», retirar un aparell) són a [Avisos](avisos.md).
 
 ## Revisió mensual (10 minuts)
 

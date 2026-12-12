@@ -12,7 +12,7 @@ sistemas con soporte, a punto de morir y muertos.
 
 | Parte | Contenido |
 | --- | --- |
-| 🟢 Nivel 1 | Por qué actualizar, diez hábitos y receta por dispositivo, ciclo de vida |
+| 🟢 Nivel 1 | Por qué actualizar, diez hábitos y receta por dispositivo, avisos de seguridad (copias, cifrado, actualizaciones falsas, cadena de suministro, retirar aparatos), ciclo de vida |
 | 🟡 Nivel 2 | Mapa de las 12 capas y una página por plataforma |
 | 🔴 Nivel 3 | Firmware y Secure Boot, capas ocultas, proceso profesional de parcheo |
 | Laboratorios | Inventario Linux, automatizar y volver atrás, Windows a fondo, móviles |

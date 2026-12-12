@@ -17,7 +17,7 @@ botigues d'aplicacions, els paquets de Python, les extensions del navegador, l'e
 | 🔴 **3 · Especialista** | Administradors de sistemes i ciberseguretat | Firmware i Secure Boot, capes ocultes, procés professional, laboratoris i scripts | 8–12 h |
 
 ```text
- 🟢 Per què ─► Hàbits ─► Cicle de vida
+ 🟢 Per què ─► Hàbits ─► Avisos ─► Cicle de vida
                              │
  🟡 Mapa de capes ─► Windows · Ubuntu · AlmaLinux · macOS · iPhone · Android · Samsung
                              │
