@@ -11,6 +11,7 @@
 | `dnf`: conflictes amb EPEL | Paquet d'EPEL que xoca amb AppStream | `dnf upgrade --disablerepo=epel` i revisa |
 | Windows Update: error 0x800f0922 / 0x80070643 | Partició de recuperació petita o WinRE | Busca el codi a *Windows release health*; `reagentc /info` |
 | Windows Update es queda en un percentatge | Servei encallat | `Get-Service wuauserv,bits`; Solucionador de problemes; `DISM /Online /Cleanup-Image /RestoreHealth` i `sfc /scannow` |
+| PowerShell: «la ejecución de scripts está deshabilitada en este sistema» | Directiva d'execució *Restricted* (la de fàbrica a Windows) | Només per a aquella finestra: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force`. No la canviïs de manera permanent |
 | `winget`: «Failed when searching source» | Font caducada | `winget source reset --force` (administrador) |
 | `winget upgrade` mostra sempre el mateix | Versió desconeguda o instal·lació per usuari | `--include-unknown`; actualitzar des de la sessió d'aquell usuari |
 | Després d'actualitzar la BIOS demana la clau de BitLocker | El TPM detecta el canvi | Introdueix la clau de recuperació (del compte Microsoft, AD o Intune). **Tingues-la abans** |

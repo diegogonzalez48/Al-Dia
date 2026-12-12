@@ -41,6 +41,8 @@ if ($galeria) { Update-Module }
 
 # Windows Update (con el módulo de la comunidad)
 Install-Module PSWindowsUpdate -Scope AllUsers
+# Permitir scripts SOLO en esta ventana (Windows los bloquea por defecto)
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
 Get-WindowsUpdate -MicrosoftUpdate
 Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
 ```

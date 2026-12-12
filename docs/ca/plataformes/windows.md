@@ -49,6 +49,7 @@ $s.Search("IsInstalled=0 and IsHidden=0").Updates | Select-Object Title
 
 # Amb el mòdul de la comunitat PSWindowsUpdate (PowerShell Gallery), com a administrador
 Install-Module PSWindowsUpdate -Scope AllUsers        # la primera vegada
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force   # només aquesta finestra
 Get-WindowsUpdate -MicrosoftUpdate                     # què falta (inclou Office i altres productes)
 Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
 # -NotCategory 'Drivers': controladors i firmware, a banda i amb els avisos de firmware

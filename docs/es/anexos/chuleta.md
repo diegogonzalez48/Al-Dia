@@ -49,6 +49,8 @@
         Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force | Out-Null
         Install-Module PSWindowsUpdate -Scope AllUsers -Force
     }
+    # Permitir scripts SOLO en esta ventana (Windows los bloquea por defecto)
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned -Force
     Import-Module PSWindowsUpdate
     Get-WindowsUpdate -MicrosoftUpdate                       # qué falta
     # Sin controladores ni firmware y sin reiniciar solo:
