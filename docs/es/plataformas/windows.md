@@ -1,0 +1,103 @@
+# 🟡 Windows 11 y Windows Server
+
+!!! abstract "En 1 minuto"
+    Windows Update cubre el sistema, Defender, controladores y (si lo activas) Office. **No** cubre la
+    mayoría de programas de terceros: para eso está `winget`, que también actualiza la Microsoft Store.
+    Revisa la versión (24H2 Home/Pro ya está muerta), los reinicios pendientes y los certificados de
+    Secure Boot de 2023.
+
+## Las capas de Windows
+
+| Capa | Canal | Orden |
+| --- | --- | --- |
+| Sistema (acumulativa mensual, el **segundo martes**: *Patch Tuesday*) | Windows Update | Configuración o `UsoClient` (no documentado) |
+| Versión anual (25H2 → 26H2) | Windows Update, **paquete de habilitación** (un reinicio) | Configuración → Windows Update |
+| Defender: firmas, motor y plataforma | Windows Update / Defender | `Update-MpSignature` |
+| Controladores y firmware | Windows Update (opcionales) o herramienta del fabricante | Configuración → Opciones avanzadas → Actualizaciones opcionales |
+| Office (Microsoft 365 Apps) | Click-to-Run, por su cuenta | Archivo → Cuenta → Opciones de actualización |
+| Apps de la Store | Microsoft Store | `winget upgrade --source msstore` |
+| Programas de terceros | **winget** (o Chocolatey/Scoop) | `winget upgrade --all` |
+| WSL (núcleo de Linux) | Microsoft Store / `wsl` | `wsl --update`, y dentro `apt`/`dnf` |
+| Módulos de PowerShell | PowerShell Gallery | `Update-PSResource` |
+| Edge, WebView2, .NET, Visual C++ | Windows Update / winget | `winget upgrade --all` |
+
+## winget, a fondo
+
+`winget` viene con *App Installer* (desde la 1.28, la versión de winget y la de App Installer coinciden).
+
+```powershell
+winget upgrade                                 # qué hay pendiente
+winget upgrade --all --include-unknown         # todo, también lo que winget no sabe qué versión tiene
+winget upgrade --id Mozilla.Firefox --exact    # uno concreto
+winget pin add --id Oracle.JavaRuntimeEnvironment   # no tocar este (hace falta una versión concreta)
+winget pin list
+winget export -o apps.json ; winget import -i apps.json   # inventario y reinstalación
+winget source update                           # si dice que falla la fuente
+```
+
+!!! warning "Lo que winget no hace"
+    - Apps que se instalaron **solo para el usuario** se actualizan desde la sesión de ese usuario.
+    - Si el programa tiene un actualizador propio activo, a veces winget y él compiten: deja uno.
+    - `--include-unknown` puede **reinstalar** versiones iguales: pruébalo primero sin la opción.
+
+## Windows Update desde la terminal
+
+```powershell
+# Solo leer (sin módulos externos): qué falta
+$s = (New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher()
+$s.Search("IsInstalled=0 and IsHidden=0").Updates | Select-Object Title
+
+# Con el módulo de la comunidad PSWindowsUpdate (PowerShell Gallery)
+Install-PSResource PSWindowsUpdate
+Get-WindowsUpdate
+Install-WindowsUpdate -AcceptAll -AutoReboot:$false
+
+# En Server Core: sconfig → opción 6 (Instalar actualizaciones)
+```
+
+## Lo difícil o poco conocido
+
+- **Reinicio pendiente**: mientras no reinicias, el parche no protege. El [script de inventario](../laboratorios/lab3-windows.md)
+  mira las claves `RebootPending` y `RebootRequired`.
+- **Secure Boot 2023**: los certificados de 2011 caducaron (KEK y CA UEFI en junio de 2026, el de
+  Windows en octubre). Compruébalo (consola de administrador):
+
+    ```powershell
+    [Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI db).Bytes) -match 'Windows UEFI CA 2023'
+    [Text.Encoding]::ASCII.GetString((Get-SecureBootUEFI KEK).Bytes) -match 'KEK 2K CA 2023'
+    ```
+
+    Si sale `False`, mira [Firmware y Secure Boot](../especialistas/firmware.md).
+- **Hotpatch**: parches de seguridad sin reiniciar en Windows 11 Enterprise (con Autopatch, activado
+  por defecto desde mayo de 2026) y Windows Server 2025 con Azure Arc. Sigue habiendo un reinicio
+  trimestral de «línea base».
+- **WSUS está en desuso** (anunciado en septiembre de 2024): sigue funcionando en Server 2025, pero
+  Microsoft empuja a Intune/Autopatch para clientes y Azure Update Manager para servidores.
+- **Server 2019/2022 → 2025** ya puede hacerse desde Windows Update (opción desde mayo de 2026).
+- **Herramientas del fabricante** para BIOS y controladores: Dell Command | Update (`dcu-cli /applyUpdates`),
+  Lenovo System Update / Thin Installer, HP Image Assistant. Muchas BIOS llegan también por
+  *Actualizaciones opcionales*.
+- **Office**: si `UpdatesEnabled=False` en `HKLM\SOFTWARE\Microsoft\Office\ClickToRun\Configuration`,
+  Office no se actualiza nunca.
+- **Windows 10**: solo recibe parches con **ESU** (particulares hasta el 12/10/2027; en el EEE requiere
+  iniciar sesión con cuenta Microsoft).
+
+## Directivas (empresa o aula)
+
+| Qué | Dónde |
+| --- | --- |
+| Aplazar calidad/característica, días límite, horas activas | GPO *Windows Update → Administrar las actualizaciones ofrecidas desde Windows Update* o Intune |
+| Excluir controladores | `ExcludeWUDriversInQualityUpdate` (entonces tú te encargas de ellos) |
+| Servidor WSUS | `WUServer` / `WUStatusServer` |
+| Fijar versión de destino | `TargetReleaseVersionInfo` = `25H2` (no te quedes en una muerta) |
+
+## Autoevaluación
+
+??? question "1. ¿Qué orden actualiza los programas de terceros *y* las apps de la Store?"
+    `winget upgrade --all` (la Store es una fuente de winget, `msstore`).
+
+??? question "2. ¿Cómo sabes si un Windows tiene el certificado *Windows UEFI CA 2023*?"
+    Con `Get-SecureBootUEFI db` en una consola de administrador, buscando el texto del certificado.
+
+??? question "3. ¿Por qué es mala idea fijar `TargetReleaseVersionInfo` en 24H2 en un equipo Pro?"
+    Porque 24H2 Home/Pro no tiene soporte desde el 13/10/2026: el equipo dejaría de recibir parches.

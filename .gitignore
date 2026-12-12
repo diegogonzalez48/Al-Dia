@@ -1,0 +1,9 @@
+site/
+.venv/
+__pycache__/
+.cache/
+.vagrant/
+*.box
+*.tar.xz
+informe-*.txt
+informe-*.json

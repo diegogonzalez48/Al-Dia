@@ -1,0 +1,80 @@
+name: Prueba los scripts
+
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/scripts.yml"]
+  pull_request:
+    paths: ["scripts/**", ".github/workflows/scripts.yml"]
+  schedule:
+    # El día 1 de cada mes: los sistemas cambian aunque los scripts no.
+    - cron: "41 5 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck -S warning scripts/linux/*.sh scripts/android/*.sh
+      - run: shellcheck -s bash -S warning scripts/macos/*.sh
+
+  linux:
+    name: Linux (${{ matrix.imagen }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        imagen: ["ubuntu:26.04", "almalinux:10", "debian:13"]
+    container: ${{ matrix.imagen }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Código 1 = hay avisos (normal en un contenedor recién creado); 2 = error del script.
+      - name: Inventario
+        run: |
+          set +e
+          bash scripts/linux/inventario-actualizaciones.sh; codigo=$?
+          echo "código de salida: $codigo"
+          [ "$codigo" -le 1 ]
+      - name: Simulación de actualiza-todo
+        run: bash scripts/linux/actualiza-todo.sh
+      - name: Aplicar de verdad y volver a inventariar
+        run: |
+          bash scripts/linux/actualiza-todo.sh --aplica
+          set +e
+          bash scripts/linux/inventario-actualizaciones.sh; [ $? -le 1 ]
+
+  windows:
+    name: Windows Server 2025
+    runs-on: windows-2025
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Sintaxis
+        shell: pwsh
+        run: |
+          $err = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\scripts\windows\Inventario-Actualizaciones.ps1", [ref]$null, [ref]$err) | Out-Null
+          if ($err) { $err; exit 1 }
+      - name: Inventario con Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          .\scripts\windows\Inventario-Actualizaciones.ps1 -SinWU
+          if ($LASTEXITCODE -gt 1) { exit 1 } else { exit 0 }

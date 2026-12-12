@@ -1,0 +1,36 @@
+# Dependabot abre pull requests cuando salen versiones nuevas de Zensical, de la herramienta de auditoría o de las actions.
+# Las alertas de seguridad de Dependabot (Settings → Advanced Security) avisan además de cualquier vulnerabilidad nueva.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      web:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /.github/audit
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      auditoria:
+        patterns: ["*"]

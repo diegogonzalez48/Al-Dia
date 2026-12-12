@@ -1,0 +1,32 @@
+// /etc/apt/apt.conf.d/52unattended-upgrades-local  (Ubuntu / Debian)
+// Se lee DESPUÉS de 50unattended-upgrades (orden alfabético) y sobrescribe sus valores:
+// así no hace falta tocar el fichero del paquete, que se reemplaza en cada actualización.
+// Comprobar:  sudo unattended-upgrade --dry-run --debug
+
+// Orígenes: seguridad y ESM (si hay Ubuntu Pro). En equipos de escritorio, también «-updates».
+Unattended-Upgrade::Allowed-Origins {
+        "${distro_id}:${distro_codename}-security";
+        "${distro_id}ESMApps:${distro_codename}-apps-security";
+        "${distro_id}ESM:${distro_codename}-infra-security";
+        "${distro_id}:${distro_codename}-updates";
+};
+
+// Nunca automáticamente: lo que hay que probar antes (ejemplo: Docker en un servidor).
+Unattended-Upgrade::Package-Blacklist {
+        "docker-ce";
+        "containerd.io";
+};
+
+// Limpieza y registro
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-New-Unused-Dependencies "true";
+Unattended-Upgrade::SyslogEnable "true";
+
+// Reinicio automático en la ventana de mantenimiento (solo si hace falta y no hay nadie conectado)
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "false";
+Unattended-Upgrade::Automatic-Reboot-Time "03:30";
+
+// Aviso por correo (requiere un MTA configurado)
+// Unattended-Upgrade::Mail "admin@ejemplo.org";
+// Unattended-Upgrade::MailReport "on-change";

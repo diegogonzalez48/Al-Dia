@@ -1,0 +1,70 @@
+# Lab 3 · Windows a fondo
+
+| Campo | Valor |
+| --- | --- |
+| **Nivel** | 🟡/🔴 |
+| **Objetivo** | Inventariar y actualizar todas las capas de un Windows 11 o Windows Server 2025 |
+| **Equipos** | VM Windows 11 Pro/Enterprise (evaluación) o Windows Server 2025 (evaluación) |
+| **Script** | [`scripts/windows/Inventario-Actualizaciones.ps1`](https://github.com/diegogonzalez48/Al-Dia/tree/main/scripts/windows) |
+| **Duración** | 1 h 30 min |
+
+## 1. Inventario
+
+En una consola de **administrador**:
+
+```powershell
+cd $HOME\Downloads\Al-Dia\scripts\windows
+powershell -ExecutionPolicy Bypass -File .\Inventario-Actualizaciones.ps1
+```
+
+```powershell title="scripts/windows/Inventario-Actualizaciones.ps1"
+--8<-- "scripts/windows/Inventario-Actualizaciones.ps1"
+```
+
+## 2. Actualizar capa por capa
+
+```powershell
+# Defender
+Update-MpSignature
+
+# Programas y Store
+winget source update
+winget upgrade
+winget upgrade --all --accept-package-agreements --accept-source-agreements
+
+# WSL (si está)
+wsl --update
+
+# Módulos de PowerShell
+Update-PSResource -ErrorAction SilentlyContinue
+
+# Windows Update (con el módulo de la comunidad)
+Install-PSResource PSWindowsUpdate -TrustRepository
+Get-WindowsUpdate
+Install-WindowsUpdate -AcceptAll -IgnoreReboot
+```
+
+Reinicia y vuelve a ejecutar el inventario.
+
+## 3. Secure Boot 2023
+
+1. Mira qué dice el inventario sobre `db` y `KEK`.
+2. Abre **Seguridad de Windows → Seguridad del dispositivo → Arranque seguro** y compara.
+3. Si falta, revisa la guía <https://aka.ms/GetSecureBoot> y si el fabricante (o el hipervisor) ofrece
+   una actualización de firmware. **No** fuerces claves de registro sin leer la guía.
+
+## 4. Directivas
+
+Con `gpedit.msc` (o en un dominio con GPO) configura: aplazamiento de calidad 3 días, plazo de
+instalación 5 días, reinicio fuera de horas activas. Comprueba que el inventario lo detecta.
+
+## Comprobación
+
+- [ ] Inventario sin `[PEND]` tras actualizar y reiniciar.
+- [ ] Sé dónde mirar el estado de los certificados de Secure Boot.
+- [ ] He visto un programa que **solo** se actualiza con `winget`.
+
+## Retos
+
+1. Programa el inventario como tarea semanal y guarda la salida en una carpeta compartida.
+2. Crea un `winget export` del equipo de referencia y úsalo para dejar otro igual con `winget import`.

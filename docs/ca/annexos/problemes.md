@@ -1,0 +1,20 @@
+# Problemes freqüents
+
+| Símptoma | Causa probable | Solució |
+| --- | --- | --- |
+| `apt`: «S'han retingut els paquets següents» | Actualització per fases o dependència nova | `apt-cache policy paquet`; `sudo apt full-upgrade` |
+| `apt`: «Could not get lock /var/lib/dpkg/lock-frontend» | `unattended-upgrades` està treballant | Espera; `ps aux \| grep -i apt`; no esborris mai el bloqueig a la brava |
+| `apt`: `NO_PUBKEY` | Clau d'un repositori extern caducada o canviada | Baixa la clau nova del web oficial del repositori i posa-la a `Signed-By` |
+| Ubuntu 26.04: un script falla amb `sudo -E` o una altra opció | `sudo-rs` no admet totes les opcions de `sudo.ws` | Ajusta l'script o instal·la `sudo-ws` si de debò cal |
+| `pip install`: `externally-managed-environment` | PEP 668 | `python3 -m venv .venv`, `pipx` o `uv` |
+| `dnf`: «GPG check FAILED» | Clau nova del repositori | `rpm --import` des del web oficial; mai `--nogpgcheck` de manera permanent |
+| `dnf`: conflictes amb EPEL | Paquet d'EPEL que xoca amb AppStream | `dnf upgrade --disablerepo=epel` i revisa |
+| Windows Update: error 0x800f0922 / 0x80070643 | Partició de recuperació petita o WinRE | Busca el codi a *Windows release health*; `reagentc /info` |
+| Windows Update es queda en un percentatge | Servei encallat | `Get-Service wuauserv,bits`; Solucionador de problemes; `DISM /Online /Cleanup-Image /RestoreHealth` i `sfc /scannow` |
+| `winget`: «Failed when searching source» | Font caducada | `winget source reset --force` (administrador) |
+| `winget upgrade` mostra sempre el mateix | Versió desconeguda o instal·lació per usuari | `--include-unknown`; actualitzar des de la sessió d'aquell usuari |
+| Després d'actualitzar la BIOS demana la clau de BitLocker | El TPM detecta el canvi | Introdueix la clau de recuperació (del compte Microsoft, AD o Intune). **Tingues-la abans** |
+| Linux no arrenca amb Secure Boot en un equip nou | ISO antiga amb shim signat només amb el 2011 | Fes servir la ISO actual (shim amb signatura 2023) |
+| macOS: «No new software available» i sé que hi ha una versió nova | Mac no compatible o versió ajornada pel MDM | Comprova la compatibilitat del model i els perfils de gestió |
+| Android: no apareix l'actualització que ja té un altre amb el mateix model | Desplegament per fases, país o operador | Espera; no instal·lis firmware d'una altra regió |
+| Snap no s'actualitza | `refresh.hold` o xarxa amb servidor intermediari | `snap get system refresh.hold`; `snap refresh --unhold` |
