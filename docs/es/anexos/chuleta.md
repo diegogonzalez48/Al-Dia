@@ -34,8 +34,10 @@
     winget upgrade --all --accept-package-agreements --accept-source-agreements
     # 4. WSL, SOLO si ya está instalado: «wsl --update» a secas lo INSTALA en un equipo sin WSL
     if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") { wsl --update }
-    # 5. Módulos instalados con Install-Module (en PowerShell 7.4+, también Update-PSResource)
-    Update-Module
+    # 5. Módulos de la PowerShell Gallery, SOLO si has instalado alguno con Install-Module
+    #    (si no, Windows PowerShell 5.1 pregunta por el «proveedor de NuGet» sin necesidad)
+    $galeria = Get-ChildItem "$env:ProgramFiles\WindowsPowerShell\Modules", "$([Environment]::GetFolderPath('MyDocuments'))\WindowsPowerShell\Modules" -Recurse -Filter PSGetModuleInfo.xml -ErrorAction SilentlyContinue
+    if ($galeria) { Update-Module }
     # 6. Reinicia cuando te vaya bien
     Restart-Computer -Confirm
     ```

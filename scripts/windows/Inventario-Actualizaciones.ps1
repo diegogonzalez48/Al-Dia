@@ -174,7 +174,11 @@ if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") {
 # --------------------------------------------------------------- 5. Eines de l'administrador
 Titulo '5 · PowerShell y herramientas'
 Ok 'PowerShell' "$($PSVersionTable.PSVersion) (5.1 viene con Windows; la 7 se actualiza con winget)"
-$mods = @(Get-InstalledModule -ErrorAction SilentlyContinue)
+# Sin Get-InstalledModule: en Windows PowerShell 5.1 puede pedir instalar el proveedor de NuGet.
+# Install-Module deja un PSGetModuleInfo.xml en cada módulo que instala: se cuentan esos.
+$rutas = "$env:ProgramFiles\WindowsPowerShell\Modules", "$([Environment]::GetFolderPath('MyDocuments'))\WindowsPowerShell\Modules",
+         "$env:ProgramFiles\PowerShell\Modules", "$([Environment]::GetFolderPath('MyDocuments'))\PowerShell\Modules"
+$mods = @(Get-ChildItem $rutas -Recurse -Filter PSGetModuleInfo.xml -ErrorAction SilentlyContinue)
 if ($mods.Count -gt 0) { Aviso 'Módulos de la Galería' "$($mods.Count) instalados: Update-Module (o Update-PSResource en PowerShell 7.4+)" }
 foreach ($g in 'choco', 'scoop') { if (Hay $g) { Aviso $g "presente: se actualiza aparte (choco upgrade all / scoop update *)" } }
 

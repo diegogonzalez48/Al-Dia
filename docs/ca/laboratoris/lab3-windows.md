@@ -35,8 +35,9 @@ winget upgrade --all --accept-package-agreements --accept-source-agreements
 # WSL, només si ja està instal·lat (si no, «wsl --update» l'instal·la)
 if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") { wsl --update }
 
-# Mòduls de PowerShell
-Update-Module
+# Mòduls de PowerShell (només si n'hi ha algun de la Galeria; si no, pregunta per NuGet sense necessitat)
+$galeria = Get-ChildItem "$env:ProgramFiles\WindowsPowerShell\Modules", "$([Environment]::GetFolderPath('MyDocuments'))\WindowsPowerShell\Modules" -Recurse -Filter PSGetModuleInfo.xml -ErrorAction SilentlyContinue
+if ($galeria) { Update-Module }
 
 # Windows Update (amb el mòdul de la comunitat)
 Install-Module PSWindowsUpdate -Scope AllUsers
