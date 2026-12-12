@@ -220,9 +220,31 @@ if [ "$n" -gt 0 ]; then aviso "AppImage" "${n} ficheros: NO se actualizan solos 
 
 # ---------------------------------------------------------------- 5. Gestores de lenguaje
 titulo "5 · Gestores de lenguaje (fuera del gestor del sistema)"
-n=$(find /usr/local/lib -maxdepth 3 -type d \( -name site-packages -o -name dist-packages \) 2>/dev/null \
-    | while read -r d; do find "$d" -maxdepth 1 -name '*.dist-info'; done | contar)
-if [ "$n" -gt 0 ]; then aviso "pip (sistema)" "${n} paquetes en /usr/local instalados con pip como root"; fi
+# /usr/local/lib/pythonX.Y/*-packages puede ser dos cosas muy distintas:
+#  · un Python PROPIO instalado en /usr/local (compilado, python.org, imagen Docker «python»):
+#    esos paquetes son normales; lo que importa es cuántos están DESACTUALIZADOS.
+#  · el Python del sistema + «sudo pip install»: paquetes fuera de apt/dnf que nadie actualiza.
+for d in /usr/local/lib/python3*/site-packages /usr/local/lib/python3*/dist-packages; do
+  [ -d "$d" ] || continue
+  py=$(basename "$(dirname "$d")")                 # p. ej. python3.13
+  n=$(find "$d" -maxdepth 1 -name '*.dist-info' 2>/dev/null | contar)
+  [ "$n" -gt 0 ] || continue
+  if [ -x "/usr/local/bin/$py" ] && [ "$(basename "$d")" = site-packages ]; then
+    if [ "$RED" -eq 1 ]; then
+      viejos=$(con_limite "/usr/local/bin/$py" -m pip list --outdated --path "$d" --disable-pip-version-check 2>/dev/null | awk 'NR>2' | contar)
+      if [ "$viejos" -gt 0 ]; then pend "pip ($py propio)" "${viejos} de ${n} paquetes desactualizados en $d"
+      else ok "pip ($py propio)" "${n} paquetes, ninguno desactualizado"; fi
+    else
+      na "pip ($py propio)" "${n} paquetes en $d (Python instalado fuera del gestor del sistema)"
+    fi
+  else
+    viejos="?"
+    if [ "$RED" -eq 1 ] && [ -x "/usr/bin/$py" ]; then
+      viejos=$(con_limite "/usr/bin/$py" -m pip list --outdated --path "$d" --disable-pip-version-check 2>/dev/null | awk 'NR>2' | contar)
+    fi
+    aviso "pip como root" "${n} paquetes en $d instalados con «sudo pip» (${viejos} desactualizados): nadie los actualiza"
+  fi
+done
 if hay python3 && python3 -m pip --version >/dev/null 2>&1 && [ "$RED" -eq 1 ]; then
   n=$(con_limite python3 -m pip list --user --outdated --disable-pip-version-check 2>/dev/null | awk 'NR>2' | contar)
   if [ "$n" -gt 0 ]; then pend "pip --user" "${n} paquetes desactualizados en ~/.local"; else ok "pip --user" "al día (o vacío)"; fi
@@ -234,7 +256,10 @@ if hay npm && [ "$RED" -eq 1 ]; then
   if [ "$n" -gt 0 ]; then pend "npm -g" "${n} paquetes globales desactualizados"; else ok "npm -g" "al día"; fi
 fi
 if hay rustup && [ "$RED" -eq 1 ]; then
-  if con_limite rustup check 2>/dev/null | grep -q 'Update available'; then pend "rustup" "hay toolchain nueva"; else ok "rustup" "al día"; fi
+  salida=$(con_limite rustup check 2>/dev/null)
+  if printf '%s' "$salida" | grep -q 'Update available'; then pend "rustup" "hay toolchain nueva"
+  elif printf '%s' "$salida" | grep -q 'Up to date'; then ok "rustup" "al día"
+  else aviso "rustup" "no se ha podido consultar (¿sin red?)"; fi
 fi
 if hay cargo; then n=$(cargo install --list 2>/dev/null | grep -c '^[^ ]' || true); [ "$n" -gt 0 ] && aviso "cargo install" "${n} binarios: no se actualizan solos (cargo-update)"; fi
 if hay gem && [ "$RED" -eq 1 ]; then n=$(con_limite gem outdated 2>/dev/null | contar); [ "$n" -gt 0 ] && pend "gem" "${n} gemas desactualizadas"; fi
