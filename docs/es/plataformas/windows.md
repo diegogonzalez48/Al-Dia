@@ -17,7 +17,7 @@
 | Office (Microsoft 365 Apps) | Click-to-Run, por su cuenta | Archivo → Cuenta → Opciones de actualización |
 | Apps de la Store | Microsoft Store | `winget upgrade --source msstore` |
 | Programas de terceros | **winget** (o Chocolatey/Scoop) | `winget upgrade --all` |
-| WSL (núcleo de Linux) | Microsoft Store / `wsl` | `wsl --update`, y dentro `apt`/`dnf` |
+| WSL (núcleo de Linux) | Microsoft Store / `wsl` | `wsl --update` **solo si WSL ya está instalado** (en un equipo sin WSL, lo instala y activa la Plataforma de máquina virtual); dentro, `apt`/`dnf` |
 | Módulos de PowerShell | PowerShell Gallery | `Update-Module` (o `Update-PSResource` en PowerShell 7.4+) |
 | Edge, WebView2, .NET, Visual C++ | Windows Update / winget | `winget upgrade --all` |
 

@@ -34,8 +34,8 @@
     Update-MpSignature
     # 3. Programas y apps de la Microsoft Store
     winget upgrade --all --accept-package-agreements --accept-source-agreements
-    # 4. WSL: solo si ya lo usas (en un equipo sin WSL, esta orden lo instala)
-    wsl --update
+    # 4. WSL, SOLO si ya está instalado: «wsl --update» a secas lo INSTALA en un equipo sin WSL
+    if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") { wsl --update }
     # 5. Módulos instalados con Install-Module (en PowerShell 7.4+, también Update-PSResource)
     Update-Module
     # 6. Reinicia cuando te vaya bien

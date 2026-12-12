@@ -32,8 +32,8 @@ winget source update
 winget upgrade
 winget upgrade --all --accept-package-agreements --accept-source-agreements
 
-# WSL (si n'hi ha)
-wsl --update
+# WSL, només si ja està instal·lat (si no, «wsl --update» l'instal·la)
+if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") { wsl --update }
 
 # Mòduls de PowerShell
 Update-Module

@@ -17,7 +17,7 @@
 | Office (Microsoft 365 Apps) | Click-to-Run, pel seu compte | Fitxer → Compte → Opcions d'actualització |
 | Apps de la Store | Microsoft Store | `winget upgrade --source msstore` |
 | Programes de tercers | **winget** (o Chocolatey/Scoop) | `winget upgrade --all` |
-| WSL (nucli de Linux) | Microsoft Store / `wsl` | `wsl --update`, i a dins `apt`/`dnf` |
+| WSL (nucli de Linux) | Microsoft Store / `wsl` | `wsl --update` **només si WSL ja està instal·lat** (en un equip sense WSL, l'instal·la i activa la Plataforma de màquina virtual); a dins, `apt`/`dnf` |
 | Mòduls de PowerShell | PowerShell Gallery | `Update-Module` (o `Update-PSResource` a PowerShell 7.4+) |
 | Edge, WebView2, .NET, Visual C++ | Windows Update / winget | `winget upgrade --all` |
 

@@ -34,8 +34,8 @@
     Update-MpSignature
     # 3. Programes i apps de la Microsoft Store
     winget upgrade --all --accept-package-agreements --accept-source-agreements
-    # 4. WSL: només si ja el fas servir (en un equip sense WSL, aquesta ordre l'instal·la)
-    wsl --update
+    # 4. WSL, NOMÉS si ja està instal·lat: «wsl --update» sol l'INSTAL·LA en un equip sense WSL
+    if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") { wsl --update }
     # 5. Mòduls instal·lats amb Install-Module (a PowerShell 7.4+, també Update-PSResource)
     Update-Module
     # 6. Reinicia quan et vagi bé

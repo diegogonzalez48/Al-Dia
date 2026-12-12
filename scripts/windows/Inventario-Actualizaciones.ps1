@@ -164,10 +164,12 @@ if ($c2r) {
     if ($actiu -eq 'False') { Aviso 'Microsoft 365 Apps' "versión $($c2r.VersionToReport), actualizaciones DESACTIVADAS" }
     else { Ok 'Microsoft 365 Apps' "versión $($c2r.VersionToReport) (se actualiza sola)" }
 }
-if (Hay wsl) {
-    $wslVer = (wsl --version 2>$null | Select-Object -First 1) -replace "`0", ''
-    if ($wslVer) { Aviso 'WSL' "$wslVer · núcleo: wsl --update · distribuciones: apt/dnf dentro" }
-}
+# wsl.exe existe en todo Windows 11 aunque WSL no esté instalado, y «wsl --update» lo INSTALARÍA.
+# Solo se mira el WSL de verdad (paquete en Program Files\WSL).
+if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") {
+    $wslVer = (& "$env:ProgramFiles\WSL\wsl.exe" --version 2>$null | Select-Object -First 1) -replace "`0", ''
+    Aviso 'WSL' "$wslVer · núcleo: wsl --update · distribuciones: apt/dnf dentro"
+} else { Na 'WSL' 'no instalado (no ejecutes «wsl --update»: lo instalaría)' }
 
 # --------------------------------------------------------------- 5. Eines de l'administrador
 Titulo '5 · PowerShell y herramientas'
