@@ -27,7 +27,7 @@ rellotges, auriculars... cadascun amb el seu firmware.
 
 ## Les tres preguntes per a cada capa
 
-1. **Què hi ha?** (inventari) — sense llista no hi ha pedaç.
+1. **Què hi ha?** (inventari) — sense llista no hi ha actualització possible.
 2. **Per on s'actualitza?** (canal) — i si no té canal, el substitueixo per una cosa que en tingui?
 3. **Com sé que ha funcionat?** (verificació) — versió, reinici, registre.
 

@@ -44,7 +44,7 @@ Els missatges de l'script són en castellà:
   dues anteriors (avui: 27, 26 i 15); Sonoma (14) és a la seva fase final.
 - **No tots els pedaços arriben a les versions anteriors**: Apple diu que només la versió més recent té
   *totes* les correccions. Quedar-se en una d'anterior és assumir una mica de risc.
-- **Mac Intel**: Golden Gate ja no els admet. Quan Tahoe deixi de rebre pedaços (previsiblement cap al
+- **Mac Intel**: Golden Gate ja no els admet. Quan Tahoe deixi de rebre actualitzacions (previsiblement cap al
   2028), quedaran sense suport: planifica'n la renovació o instal·la-hi Linux.
 - **Homebrew `--greedy`**: sense aquesta opció, `brew upgrade --cask` se salta les apps que diuen
   «ja m'actualitzo jo»; si el seu actualitzador està trencat, es queden velles.

@@ -85,7 +85,7 @@ Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -Ignore
 
 ## El que és difícil o poc conegut
 
-- **Reinici pendent**: mentre no reinicies, el pedaç no protegeix. L'[script d'inventari](../laboratoris/lab3-windows.md)
+- **Reinici pendent**: mentre no reinicies, l'actualització no protegeix. L'[script d'inventari](../laboratoris/lab3-windows.md)
   mira les claus `RebootPending` i `RebootRequired`.
 - **Secure Boot 2023**: els certificats del 2011 van caducar (KEK i CA UEFI el juny del 2026, el de
   Windows l'octubre). Comprova-ho (consola d'administrador):
@@ -129,4 +129,4 @@ Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -Ignore
     Amb `Get-SecureBootUEFI db` en una consola d'administrador, buscant el text del certificat.
 
 ??? question "3. Per què és mala idea fixar `TargetReleaseVersionInfo` a 24H2 en un equip Pro?"
-    Perquè 24H2 Home/Pro no té suport des del 13/10/2026: l'equip deixaria de rebre pedaços.
+    Perquè 24H2 Home/Pro no té suport des del 13/10/2026: l'equip deixaria de rebre actualitzacions de seguretat.

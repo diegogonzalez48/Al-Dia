@@ -3,7 +3,7 @@
 !!! abstract "En 1 minut"
     A més del que té qualsevol Android, Samsung hi afegeix **la seva botiga** (Galaxy Store) amb apps que
     **només** s'actualitzen des d'allà, el seu butlletí de seguretat (SMR) i plans de suport diferents
-    segons el model: **7 anys** des del Galaxy S24; l'S21 es va quedar sense pedaços el febrer del 2026.
+    segons el model: **7 anys** des del Galaxy S24; l'S21 es va quedar sense actualitzacions el febrer del 2026.
     One UI 9 (Android 17) es distribueix des del setembre del 2026.
 
 ## Les capes d'un Galaxy

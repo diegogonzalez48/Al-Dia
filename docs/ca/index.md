@@ -1,6 +1,6 @@
 # Al dia: curs d'actualitzacions
 
-Gairebé tots els atacs que surten a les notícies entren per alguna cosa que **ja tenia pedaç**. Aquest
+Gairebé tots els atacs que surten a les notícies entren per alguna cosa que **ja tenia solució publicada**. Aquest
 curs ensenya a mantenir al dia *tot* el que hi ha en un equip, no només «el sistema»: el firmware, les
 botigues d'aplicacions, els paquets de Python, les extensions del navegador, l'encaminador, el mòbil...
 

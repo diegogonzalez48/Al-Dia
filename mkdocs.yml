@@ -93,7 +93,7 @@ nav:
       - "Nivell 3 · Especialista":
           - "Firmware i Secure Boot": ca/especialistes/firmware.md
           - "Capes ocultes: pip, npm, snap, flatpak...": ca/especialistes/ocultes.md
-          - "Procés professional d'aplicació de pedaços": ca/especialistes/proces.md
+          - "Procés professional d'actualització": ca/especialistes/proces.md
       - "Laboratoris":
           - "Lab 1 · Inventari: què està sense actualitzar?": ca/laboratoris/lab1-inventari.md
           - "Lab 2 · Automatitzar i saber tornar enrere (Linux)": ca/laboratoris/lab2-automatitzar.md

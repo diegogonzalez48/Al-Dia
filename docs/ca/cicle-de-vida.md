@@ -2,7 +2,7 @@
 
 !!! abstract "En 1 minut"
     Tot sistema té **data de caducitat**. Després d'aquesta data continua funcionant, però **no rep
-    pedaços**: cada error nou queda obert per sempre. Aquesta pàgina és l'avís: què té suport, què el
+    actualitzacions de seguretat**: cada error nou queda obert per sempre. Aquesta pàgina és l'avís: què té suport, què el
     perd aviat i què ja és mort. **Estat a 12/12/2026**; revisa-la cada any.
 
 !!! info "Com llegir les dates"

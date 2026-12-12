@@ -1,9 +1,9 @@
-# 🔴 Procés professional d'aplicació de pedaços
+# 🔴 Procés professional d'actualització
 
 !!! abstract "En 1 minut"
     En una organització no s'«actualitza quan es pot»: hi ha **inventari**, **prioritats** (primer el
     que s'explota), **anells** de desplegament (proves → pilot → tothom), **finestres** de manteniment,
-    **tornada enrere** preparada i **mètriques**. I el que no es pot apedaçar es **mitiga** i es documenta.
+    **tornada enrere** preparada i **mètriques**. I el que no es pot actualitzar es **mitiga** i es documenta.
 
 ## El cicle
 
@@ -21,8 +21,8 @@
 | 4. Provar | En rèplica o en equips de proves, amb instantània prèvia | Proxmox/Vagrant/Incus, *staging* |
 | 5. Desplegar | Anell 0 (TI) → 1 (pilot, 5–10 %) → 2 (tothom) | Ansible, GPO/Intune, Landscape, Foreman/Katello |
 | 6. Verificar | Versió instal·lada, reinici fet, servei en marxa, nou escaneig | Scripts d'inventari, `needs-restarting`, escàner |
-| 7. Informar | Percentatge apedaçat, temps mitjà fins al pedaç, excepcions | Tauler (Grafana, Zabbix) |
-| 8. Excepcions | Si no es pot apedaçar: mitigar (tallafocs, desactivar la funció, aïllar) i fixar data de revisió | Registre de riscos |
+| 7. Informar | Percentatge d'equips al dia, temps mitjà fins a aplicar el pedaç, excepcions | Tauler (Grafana, Zabbix) |
+| 8. Excepcions | Si no es pot aplicar el pedaç: mitigar (tallafocs, desactivar la funció, aïllar) i fixar data de revisió | Registre de riscos |
 
 ## Terminis orientatius
 

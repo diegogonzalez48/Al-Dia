@@ -8,7 +8,7 @@
 ## Els deu hàbits
 
 1. **Automàtic sempre**: sistema, aplicacions i botigues. El que és manual s'oblida.
-2. **Reinicia** quan t'ho demanin. Un pedaç descarregat però sense reiniciar **no protegeix**.
+2. **Reinicia** quan t'ho demanin. Una actualització descarregada però sense reiniciar **no protegeix**.
 3. **Només fonts oficials**: la botiga del sistema, el web del fabricant o el menú del programa.
    Mai un avís dins d'un web, un correu o un SMS.
 4. **El mòbil, el primer**: tan bon punt arribi una actualització, instal·la-la (amb bateria i Wi-Fi).
@@ -39,8 +39,8 @@
     1. **Configuració → General → Actualització de programari → Actualitzacions automàtiques**: activa-ho
        tot, incloses les **millores de seguretat en segon pla**.
     2. **Configuració → App Store → Actualitzacions d'apps**: activat.
-    3. Si et deixa triar entre continuar a la versió anterior o passar a la nova, totes dues tenen
-       pedaços durant un temps; no et quedis a l'anterior indefinidament.
+    3. Si et deixa triar entre continuar a la versió anterior o passar a la nova, totes dues reben
+       actualitzacions de seguretat durant un temps; no et quedis a l'anterior indefinidament.
 
 === "Android (Pixel i altres)"
     1. **Configuració → Sistema → Actualització de programari** (el nom canvia segons la marca).
