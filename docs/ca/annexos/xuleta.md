@@ -24,12 +24,22 @@
     ```
 === "Windows"
     ```powershell
+    # Consola de PowerShell com a ADMINISTRADOR. Desa la feina abans.
+    # 1. Windows Update, sense controladors ni firmware i sense reiniciar sol.
+    #    PSWindowsUpdate és un mòdul de la comunitat; la primera vegada:
+    #    Install-Module PSWindowsUpdate -Scope AllUsers   (accepta el proveïdor NuGet)
+    #    Sense mòduls: Configuració → Windows Update → Cerca actualitzacions.
+    Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
+    # 2. Signatures de Defender
     Update-MpSignature
+    # 3. Programes i apps de la Microsoft Store
     winget upgrade --all --accept-package-agreements --accept-source-agreements
+    # 4. WSL: només si ja el fas servir (en un equip sense WSL, aquesta ordre l'instal·la)
     wsl --update
-    Update-PSResource
-    # Windows Update: Configuració, o PSWindowsUpdate:
-    Install-WindowsUpdate -AcceptAll -AutoReboot
+    # 5. Mòduls instal·lats amb Install-Module (a PowerShell 7.4+, també Update-PSResource)
+    Update-Module
+    # 6. Reinicia quan et vagi bé
+    Restart-Computer -Confirm
     ```
 === "macOS"
     ```bash

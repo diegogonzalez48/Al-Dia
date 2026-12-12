@@ -18,7 +18,7 @@
 | Apps de la Store | Microsoft Store | `winget upgrade --source msstore` |
 | Programes de tercers | **winget** (o Chocolatey/Scoop) | `winget upgrade --all` |
 | WSL (nucli de Linux) | Microsoft Store / `wsl` | `wsl --update`, i a dins `apt`/`dnf` |
-| Mòduls de PowerShell | PowerShell Gallery | `Update-PSResource` |
+| Mòduls de PowerShell | PowerShell Gallery | `Update-Module` (o `Update-PSResource` a PowerShell 7.4+) |
 | Edge, WebView2, .NET, Visual C++ | Windows Update / winget | `winget upgrade --all` |
 
 ## winget, a fons
@@ -47,10 +47,12 @@ winget source update                           # si diu que falla la font
 $s = (New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher()
 $s.Search("IsInstalled=0 and IsHidden=0").Updates | Select-Object Title
 
-# Amb el mòdul de la comunitat PSWindowsUpdate (PowerShell Gallery)
-Install-PSResource PSWindowsUpdate
-Get-WindowsUpdate
-Install-WindowsUpdate -AcceptAll -AutoReboot:$false
+# Amb el mòdul de la comunitat PSWindowsUpdate (PowerShell Gallery), com a administrador
+Install-Module PSWindowsUpdate -Scope AllUsers        # la primera vegada
+Get-WindowsUpdate -MicrosoftUpdate                     # què falta (inclou Office i altres productes)
+Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
+# -NotCategory 'Drivers': controladors i firmware, a banda i amb els avisos de firmware
+# -IgnoreReboot: no reinicia sol; reinicia tu quan hagis desat la feina
 
 # A Server Core: sconfig → opció 6 (Instal·lar actualitzacions)
 ```

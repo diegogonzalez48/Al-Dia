@@ -173,7 +173,7 @@ if (Hay wsl) {
 Titulo '5 · PowerShell y herramientas'
 Ok 'PowerShell' "$($PSVersionTable.PSVersion) (5.1 viene con Windows; la 7 se actualiza con winget)"
 $mods = @(Get-InstalledModule -ErrorAction SilentlyContinue)
-if ($mods.Count -gt 0) { Aviso 'Módulos de la Galería' "$($mods.Count) instalados: Update-PSResource (o Update-Module)" }
+if ($mods.Count -gt 0) { Aviso 'Módulos de la Galería' "$($mods.Count) instalados: Update-Module (o Update-PSResource en PowerShell 7.4+)" }
 foreach ($g in 'choco', 'scoop') { if (Hay $g) { Aviso $g "presente: se actualiza aparte (choco upgrade all / scoop update *)" } }
 
 ''

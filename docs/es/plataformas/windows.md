@@ -18,7 +18,7 @@
 | Apps de la Store | Microsoft Store | `winget upgrade --source msstore` |
 | Programas de terceros | **winget** (o Chocolatey/Scoop) | `winget upgrade --all` |
 | WSL (núcleo de Linux) | Microsoft Store / `wsl` | `wsl --update`, y dentro `apt`/`dnf` |
-| Módulos de PowerShell | PowerShell Gallery | `Update-PSResource` |
+| Módulos de PowerShell | PowerShell Gallery | `Update-Module` (o `Update-PSResource` en PowerShell 7.4+) |
 | Edge, WebView2, .NET, Visual C++ | Windows Update / winget | `winget upgrade --all` |
 
 ## winget, a fondo
@@ -47,10 +47,12 @@ winget source update                           # si dice que falla la fuente
 $s = (New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher()
 $s.Search("IsInstalled=0 and IsHidden=0").Updates | Select-Object Title
 
-# Con el módulo de la comunidad PSWindowsUpdate (PowerShell Gallery)
-Install-PSResource PSWindowsUpdate
-Get-WindowsUpdate
-Install-WindowsUpdate -AcceptAll -AutoReboot:$false
+# Con el módulo de la comunidad PSWindowsUpdate (PowerShell Gallery), como administrador
+Install-Module PSWindowsUpdate -Scope AllUsers        # la primera vez
+Get-WindowsUpdate -MicrosoftUpdate                     # qué falta (incluye Office y otros productos)
+Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
+# -NotCategory 'Drivers': controladores y firmware, aparte y con los avisos de firmware
+# -IgnoreReboot: no reinicia solo; reinicia tú cuando hayas guardado el trabajo
 
 # En Server Core: sconfig → opción 6 (Instalar actualizaciones)
 ```

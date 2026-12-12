@@ -24,12 +24,22 @@
     ```
 === "Windows"
     ```powershell
+    # Consola de PowerShell como ADMINISTRADOR. Guarda tu trabajo antes.
+    # 1. Windows Update, sin controladores ni firmware y sin reiniciar solo.
+    #    PSWindowsUpdate es un módulo de la comunidad; la primera vez:
+    #    Install-Module PSWindowsUpdate -Scope AllUsers   (acepta el proveedor NuGet)
+    #    Sin módulos: Configuración → Windows Update → Buscar actualizaciones.
+    Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
+    # 2. Firmas de Defender
     Update-MpSignature
+    # 3. Programas y apps de la Microsoft Store
     winget upgrade --all --accept-package-agreements --accept-source-agreements
+    # 4. WSL: solo si ya lo usas (en un equipo sin WSL, esta orden lo instala)
     wsl --update
-    Update-PSResource
-    # Windows Update: Configuración, o PSWindowsUpdate:
-    Install-WindowsUpdate -AcceptAll -AutoReboot
+    # 5. Módulos instalados con Install-Module (en PowerShell 7.4+, también Update-PSResource)
+    Update-Module
+    # 6. Reinicia cuando te vaya bien
+    Restart-Computer -Confirm
     ```
 === "macOS"
     ```bash

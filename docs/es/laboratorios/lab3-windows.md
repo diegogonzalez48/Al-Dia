@@ -36,12 +36,12 @@ winget upgrade --all --accept-package-agreements --accept-source-agreements
 wsl --update
 
 # Módulos de PowerShell
-Update-PSResource -ErrorAction SilentlyContinue
+Update-Module
 
 # Windows Update (con el módulo de la comunidad)
-Install-PSResource PSWindowsUpdate -TrustRepository
-Get-WindowsUpdate
-Install-WindowsUpdate -AcceptAll -IgnoreReboot
+Install-Module PSWindowsUpdate -Scope AllUsers
+Get-WindowsUpdate -MicrosoftUpdate
+Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
 ```
 
 Reinicia y vuelve a ejecutar el inventario.
