@@ -25,14 +25,12 @@
 === "Windows"
     ```powershell
     # Consola de PowerShell como ADMINISTRADOR. Guarda tu trabajo antes.
-    # 1. Windows Update, sin controladores ni firmware y sin reiniciar solo.
-    #    PSWindowsUpdate es un módulo de la comunidad; la primera vez:
-    #    Install-Module PSWindowsUpdate -Scope AllUsers   (acepta el proveedor NuGet)
-    #    Sin módulos: Configuración → Windows Update → Buscar actualizaciones.
-    Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
+    # 1. Windows Update: abre Configuración y empieza a buscar (sin módulos de terceros)
+    Start-Process 'ms-settings:windowsupdate-action'
     # 2. Firmas de Defender
     Update-MpSignature
     # 3. Programas y apps de la Microsoft Store
+    #    Si un paquete se queda colgado (p. ej. Windows ADK): Ctrl+C y «winget pin add --id <Id>»
     winget upgrade --all --accept-package-agreements --accept-source-agreements
     # 4. WSL, SOLO si ya está instalado: «wsl --update» a secas lo INSTALA en un equipo sin WSL
     if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") { wsl --update }
@@ -40,6 +38,19 @@
     Update-Module
     # 6. Reinicia cuando te vaya bien
     Restart-Computer -Confirm
+    ```
+=== "Windows Update en terminal"
+    Con **PSWindowsUpdate**, un módulo de la comunidad (no de Microsoft) de la PowerShell Gallery.
+    Consola de **administrador**; el bloque instala el módulo solo si falta.
+    ```powershell
+    if (-not (Get-Module -ListAvailable PSWindowsUpdate)) {
+        Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force | Out-Null
+        Install-Module PSWindowsUpdate -Scope AllUsers -Force
+    }
+    Import-Module PSWindowsUpdate
+    Get-WindowsUpdate -MicrosoftUpdate                       # qué falta
+    # Sin controladores ni firmware y sin reiniciar solo:
+    Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
     ```
 === "macOS"
     ```bash

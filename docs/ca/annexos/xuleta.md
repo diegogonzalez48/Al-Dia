@@ -25,14 +25,12 @@
 === "Windows"
     ```powershell
     # Consola de PowerShell com a ADMINISTRADOR. Desa la feina abans.
-    # 1. Windows Update, sense controladors ni firmware i sense reiniciar sol.
-    #    PSWindowsUpdate és un mòdul de la comunitat; la primera vegada:
-    #    Install-Module PSWindowsUpdate -Scope AllUsers   (accepta el proveïdor NuGet)
-    #    Sense mòduls: Configuració → Windows Update → Cerca actualitzacions.
-    Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
+    # 1. Windows Update: obre Configuració i comença a cercar (sense mòduls de tercers)
+    Start-Process 'ms-settings:windowsupdate-action'
     # 2. Signatures de Defender
     Update-MpSignature
     # 3. Programes i apps de la Microsoft Store
+    #    Si un paquet es queda penjat (p. ex. Windows ADK): Ctrl+C i «winget pin add --id <Id>»
     winget upgrade --all --accept-package-agreements --accept-source-agreements
     # 4. WSL, NOMÉS si ja està instal·lat: «wsl --update» sol l'INSTAL·LA en un equip sense WSL
     if (Test-Path "$env:ProgramFiles\WSL\wsl.exe") { wsl --update }
@@ -40,6 +38,19 @@
     Update-Module
     # 6. Reinicia quan et vagi bé
     Restart-Computer -Confirm
+    ```
+=== "Windows Update al terminal"
+    Amb **PSWindowsUpdate**, un mòdul de la comunitat (no de Microsoft) de la PowerShell Gallery.
+    Consola d'**administrador**; el bloc instal·la el mòdul només si falta.
+    ```powershell
+    if (-not (Get-Module -ListAvailable PSWindowsUpdate)) {
+        Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Force | Out-Null
+        Install-Module PSWindowsUpdate -Scope AllUsers -Force
+    }
+    Import-Module PSWindowsUpdate
+    Get-WindowsUpdate -MicrosoftUpdate                       # què falta
+    # Sense controladors ni firmware i sense reiniciar sol:
+    Install-WindowsUpdate -MicrosoftUpdate -NotCategory 'Drivers' -AcceptAll -IgnoreReboot
     ```
 === "macOS"
     ```bash
