@@ -57,13 +57,26 @@
 === "Linux (escriptori)"
     1. Ubuntu: **Actualització de programari** o `sudo apt update && sudo apt full-upgrade`.
     2. Snap i Flatpak s'actualitzen a banda: `sudo snap refresh` i `flatpak update`.
-    3. Firmware: **Configuració → Firmware** (GNOME) o `fwupdmgr update`.
+    3. Firmware: **Configuració → Firmware** (GNOME) o `fwupdmgr update` (llegeix abans l'avís de firmware de més avall).
 
 === "Encaminador, TV, consoles"
     - **Encaminador**: web d'administració (normalment `192.168.1.1`) → Firmware / Actualització. Si és
       de l'operador, sol actualitzar-se sol; si és teu, fes-ho tu. Canvia la contrasenya de fàbrica.
     - **Smart TV**: Configuració → Assistència → Actualització de programari → Automàtica.
     - **Consoles, impressores, càmeres, endolls intel·ligents**: busca «actualització automàtica» a la seva app.
+
+!!! danger "Firmware i encaminador: l'única actualització que pot deixar l'aparell inservible"
+    Si es talla el corrent o la bateria a mitja actualització de la **BIOS/UEFI**, de l'**encaminador**
+    o del **mòbil**, l'aparell pot no tornar a engegar. Per això:
+
+    - **Portàtil endollat** i bateria per sobre del 50 %; mòbil per sobre del 50 % (millor carregant).
+    - **No l'apaguis ni el desendollis** encara que sembli penjat: algunes triguen 10–20 minuts i reinicien diverses vegades.
+    - **Tingues a mà la clau de recuperació de BitLocker** (o de LUKS): després de canviar la BIOS sol demanar-la.
+    - Només firmware del **fabricant i per al teu model exacte** (i de la teva regió, als mòbils).
+    - Encaminador: fes-ho **per cable**, no per Wi-Fi, i desa abans la configuració.
+    - A la feina, **no ho facis pel teu compte**: avisa el suport tècnic.
+
+    Més detall a [Firmware i Secure Boot](especialistes/firmware.md).
 
 ## Revisió mensual (10 minuts)
 

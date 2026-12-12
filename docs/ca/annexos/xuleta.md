@@ -2,6 +2,10 @@
 
 ## «Actualitza-ho tot» per plataforma
 
+!!! warning "Les línies de `fwupdmgr update` toquen el firmware"
+    Portàtil endollat, clau de recuperació de BitLocker/LUKS a mà i res d'apagar a mitges.
+    Si no és el moment, salta't aquesta línia. Vegeu [Firmware i Secure Boot](../especialistes/firmware.md).
+
 === "Ubuntu / Debian"
     ```bash
     sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove --purge -y

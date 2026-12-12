@@ -16,7 +16,7 @@
 | Cal reiniciar? | `dnf needs-restarting -r` (codi 1 = sí) · `dnf needs-restarting -s` (serveis) |
 | EPEL i COPR | S'actualitzen amb `dnf`, però són **una altra organització**: `dnf repolist -v` |
 | Flatpak (escriptori) | `flatpak update` |
-| Firmware | `fwupdmgr update` i `linux-firmware` / `microcode_ctl` |
+| Firmware | `fwupdmgr update` (⚠️ vegeu els [avisos](../especialistes/firmware.md)) i `linux-firmware` / `microcode_ctl` |
 | Desfer | `dnf history list` · `dnf history undo N` |
 
 !!! info "AlmaLinux 10.3 (16/11/2026)"

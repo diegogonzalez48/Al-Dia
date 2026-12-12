@@ -66,6 +66,17 @@ fi
 
 # 3. Firmware (solo si se pide: algunos equipos reinician para aplicarlo)
 if [ "$FIRMWARE" -eq 1 ] && hay fwupdmgr; then
+  cat <<'AVISO' | tee -a "$REGISTRE"
+
+!!! FIRMWARE: no apagues ni desenchufes el equipo hasta que acabe (puede reiniciar varias veces).
+!!! Portátil enchufado. Ten a mano la clave de recuperación de BitLocker/LUKS: tras la BIOS puede pedirla.
+AVISO
+  if [ -r /sys/class/power_supply/AC/online ] && [ "$(cat /sys/class/power_supply/AC/online)" = 0 ]; then
+    echo "!!! El equipo va con batería: se omite el firmware. Enchúfalo y vuelve a ejecutarlo." | tee -a "$REGISTRE"
+    FIRMWARE=0
+  fi
+fi
+if [ "$FIRMWARE" -eq 1 ] && hay fwupdmgr; then
   pas "fwupd: metadatos" fwupdmgr refresh --force
   pas "fwupd: firmware" fwupdmgr update -y --no-reboot-check
 fi

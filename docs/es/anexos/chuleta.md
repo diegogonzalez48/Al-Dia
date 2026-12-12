@@ -2,6 +2,10 @@
 
 ## «Actualízalo todo» por plataforma
 
+!!! warning "Las líneas de `fwupdmgr update` tocan el firmware"
+    Portátil enchufado, clave de recuperación de BitLocker/LUKS a mano y nada de apagar a mitad.
+    Si no es el momento, sáltate esa línea. Ver [Firmware y Secure Boot](../especialistas/firmware.md).
+
 === "Ubuntu / Debian"
     ```bash
     sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove --purge -y

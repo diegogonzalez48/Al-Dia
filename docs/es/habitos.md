@@ -57,13 +57,26 @@
 === "Linux (escritorio)"
     1. Ubuntu: **Actualización de software** o `sudo apt update && sudo apt full-upgrade`.
     2. Snap y Flatpak se actualizan aparte: `sudo snap refresh` y `flatpak update`.
-    3. Firmware: **Ajustes → Firmware** (GNOME) o `fwupdmgr update`.
+    3. Firmware: **Ajustes → Firmware** (GNOME) o `fwupdmgr update` (lee antes el aviso de firmware de abajo).
 
 === "Router, TV, consolas"
     - **Router**: web de administración (normalmente `192.168.1.1`) → Firmware / Actualización. Si es
       del operador, suele actualizarse solo; si es tuyo, hazlo tú. Cambia la contraseña de fábrica.
     - **Smart TV**: Ajustes → Soporte → Actualización de software → Automática.
     - **Consolas, impresoras, cámaras, enchufes inteligentes**: busca «actualización automática» en su app.
+
+!!! danger "Firmware y router: la única actualización que puede dejar el aparato inservible"
+    Si se corta la luz o la batería a mitad de una actualización de **BIOS/UEFI**, **router** o
+    **móvil**, el aparato puede no volver a encender. Por eso:
+
+    - **Portátil enchufado** y batería por encima del 50 %; móvil por encima del 50 % (mejor cargando).
+    - **No apagues ni desenchufes** aunque parezca colgado: algunas tardan 10–20 minutos y reinician varias veces.
+    - **Ten a mano la clave de recuperación de BitLocker** (o de LUKS): tras cambiar la BIOS suele pedirla.
+    - Solo firmware del **fabricante y para tu modelo exacto** (y de tu región en los móviles).
+    - Router: hazlo **por cable**, no por Wi-Fi, y guarda antes la configuración.
+    - En el trabajo, **no lo hagas por tu cuenta**: avisa a soporte técnico.
+
+    Más detalle en [Firmware y Secure Boot](especialistas/firmware.md).
 
 ## Revisión mensual (10 minutos)
 
