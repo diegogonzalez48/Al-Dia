@@ -92,6 +92,22 @@ jobs:
           $err = $null
           [System.Management.Automation.Language.Parser]::ParseFile("$PWD\scripts\windows\Inventario-Actualizaciones.ps1", [ref]$null, [ref]$err) | Out-Null
           if ($err) { $err; exit 1 }
+      # El runner es Windows Server 2025: se ejecuta la pestaña «Windows Server» publicada en la chuleta
+      # (sin abrir Configuración ni reiniciar).
+      - name: Chuleta publicada · Windows Server (es y ca)
+        shell: powershell
+        run: |
+          foreach ($f in 'docs\es\anexos\chuleta.md', 'docs\ca\annexos\xuleta.md') {
+            $t = Get-Content $f -Raw -Encoding UTF8
+            $m = [regex]::Match($t, '=== "Windows Server"\s*```powershell\r?\n(?<c>.*?)\r?\n\s*```', 'Singleline')
+            if (-not $m.Success) { throw "No encuentro la pestaña Windows Server en $f" }
+            $codigo = ($m.Groups['c'].Value -split "\r?\n" | ForEach-Object { $_ -replace '^    ', '' } |
+                       Where-Object { $_ -notmatch '^(Start-Process|Restart-Computer)' }) -join "`n"
+            "----- $f"; $codigo
+            $err = $null; [System.Management.Automation.Language.Parser]::ParseInput($codigo, [ref]$null, [ref]$err) | Out-Null
+            if ($err) { $err; exit 1 }
+            Invoke-Expression $codigo
+          }
       - name: Inventario con Windows PowerShell 5.1
         shell: powershell
         run: |

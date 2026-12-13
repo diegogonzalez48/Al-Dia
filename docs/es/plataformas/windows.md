@@ -46,6 +46,23 @@ store updates                                  # busca e instala actualizaciones
     winget viene dentro de *App Installer*, que es una app de la Store. Con las actualizaciones de la Store
     desactivadas, winget se queda viejo (y con él, sus correcciones de seguridad).
 
+## Windows Server: lo que cambia
+
+| | Windows 11 | Windows Server 2016 · 2019 · 2022 | Windows Server 2025 |
+| --- | --- | --- | --- |
+| Microsoft Store | Sí | **No** | **No** |
+| winget | Sí (App Installer) | **No** (solo experimental, sin soporte; nunca en Server Core) | Sí, con escritorio; llega por Windows Update |
+| Windows Update | Configuración | Configuración o `sconfig` → 6 | Configuración o `sconfig` → 6; **hotpatch** con Azure Arc |
+| Firmware y controladores | Windows Update o fabricante | **Herramienta del fabricante**: HPE SPP/SUM, Dell DSU/OpenManage, Lenovo XClarity | Ídem |
+| Fin de soporte | Según versión | **2016: 12/1/2027** · 2019: 9/1/2029 · 2022: 14/10/2031 | 14/11/2034 |
+
+- En servidores, **siempre en ventana de mantenimiento** y con instantánea o copia previa; en clústeres, un nodo cada vez.
+- Si ves «La organización administra algunos valores de configuración», hay **WSUS o GPO**: mira
+  `HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate` (`WUServer`) antes de forzar nada.
+- La gestión fuera de banda (**iLO, iDRAC, XCC, IPMI**) también tiene firmware y suele ser lo más
+  expuesto: red de gestión aislada y firmware al día. Los iLO 4 (ProLiant Gen8/Gen9) son de una generación
+  que HPE ya no mantiene: no los expongas nunca a la red de usuarios ni a Internet.
+
 ## winget, a fondo
 
 `winget` viene con *App Installer* (desde la 1.28, la versión de winget y la de App Installer coinciden).

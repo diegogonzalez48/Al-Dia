@@ -49,6 +49,26 @@
     # 6. Reinicia cuando te vaya bien
     Restart-Computer -Confirm
     ```
+=== "Windows Server"
+    ```powershell
+    # Consola como ADMINISTRADOR y en VENTANA DE MANTENIMIENTO: actualizar reinicia servicios.
+    # 0. Qué versión es (Server 2016 muere el 12/1/2027) y si hay WSUS/GPO mandando
+    (Get-CimInstance Win32_OperatingSystem).Caption
+    Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' -ErrorAction SilentlyContinue | Select-Object WUServer, TargetReleaseVersionInfo
+    # 1. Windows Update: Configuración (con escritorio) o «sconfig» → opción 6 (Server Core)
+    Start-Process 'ms-settings:windowsupdate-action'
+    # 2. Firmas de Defender
+    Update-MpSignature
+    # 3. Programas: winget solo viene en Server 2025 con escritorio (en 2016–2022 no está soportado).
+    #    En Windows Server NO hay Microsoft Store.
+    if (Get-Command winget -ErrorAction SilentlyContinue) {
+        winget upgrade --all --accept-package-agreements --accept-source-agreements
+    } else { 'winget no está: actualiza cada programa desde su web o con la herramienta del fabricante' }
+    # 4. Firmware y controladores del servidor: herramienta del fabricante (HPE SPP/SUM, Dell DSU,
+    #    Lenovo XClarity), con el iLO/iDRAC/XCC en una red de gestión aislada. Ver «Firmware».
+    # 5. Reinicio controlado
+    Restart-Computer -Confirm
+    ```
 === "Windows Update en terminal"
     Con **PSWindowsUpdate**, un módulo de la comunidad (no de Microsoft) de la PowerShell Gallery.
     Consola de **administrador**; el bloque instala el módulo solo si falta.

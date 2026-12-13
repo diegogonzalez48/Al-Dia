@@ -49,6 +49,26 @@
     # 6. Reinicia quan et vagi bé
     Restart-Computer -Confirm
     ```
+=== "Windows Server"
+    ```powershell
+    # Consola com a ADMINISTRADOR i en FINESTRA DE MANTENIMENT: actualitzar reinicia serveis.
+    # 0. Quina versió és (Server 2016 mor el 12/1/2027) i si hi ha WSUS/GPO manant
+    (Get-CimInstance Win32_OperatingSystem).Caption
+    Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' -ErrorAction SilentlyContinue | Select-Object WUServer, TargetReleaseVersionInfo
+    # 1. Windows Update: Configuració (amb escriptori) o «sconfig» → opció 6 (Server Core)
+    Start-Process 'ms-settings:windowsupdate-action'
+    # 2. Signatures de Defender
+    Update-MpSignature
+    # 3. Programes: winget només ve a Server 2025 amb escriptori (a 2016–2022 no té suport).
+    #    A Windows Server NO hi ha Microsoft Store.
+    if (Get-Command winget -ErrorAction SilentlyContinue) {
+        winget upgrade --all --accept-package-agreements --accept-source-agreements
+    } else { 'winget no hi és: actualitza cada programa des del seu web o amb l''eina del fabricant' }
+    # 4. Firmware i controladors del servidor: eina del fabricant (HPE SPP/SUM, Dell DSU,
+    #    Lenovo XClarity), amb l'iLO/iDRAC/XCC en una xarxa de gestió aïllada. Vegeu «Firmware».
+    # 5. Reinici controlat
+    Restart-Computer -Confirm
+    ```
 === "Windows Update al terminal"
     Amb **PSWindowsUpdate**, un mòdul de la comunitat (no de Microsoft) de la PowerShell Gallery.
     Consola d'**administrador**; el bloc instal·la el mòdul només si falta.
