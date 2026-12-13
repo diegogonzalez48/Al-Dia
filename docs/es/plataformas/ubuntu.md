@@ -13,7 +13,7 @@
 | Solo seguridad, automática | `unattended-upgrades` |
 | Snaps (Firefox, Thunderbird, LXD... en Ubuntu) | `sudo snap refresh` · `snap refresh --list` |
 | Flatpak (si lo has añadido) | `flatpak update` |
-| Firmware (BIOS, SSD, Thunderbolt, Secure Boot) | `fwupdmgr refresh && fwupdmgr update` — ⚠️ enchufado y con la clave de recuperación: ver [avisos](../especialistas/firmware.md) |
+| Firmware (BIOS, SSD, Thunderbolt, Secure Boot) | `fwupdmgr refresh; fwupdmgr update` — ⚠️ enchufado y con la clave de recuperación: ver [avisos](../especialistas/firmware.md) |
 | Microcódigo | paquetes `intel-microcode` / `amd64-microcode` (llegan con `apt`) |
 | ESM y Livepatch (Ubuntu Pro) | `sudo pro attach` · `pro status` · `canonical-livepatch status` |
 | Cambio de versión (24.04 → 26.04) | `sudo do-release-upgrade` (las LTS se ofrecen tras la primera versión puntual: 26.04.1) |

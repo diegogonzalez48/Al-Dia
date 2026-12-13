@@ -13,7 +13,7 @@
     command -v snap    >/dev/null && sudo snap refresh
     command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
     # Firmware: enchufado y con la clave de recuperación a mano (ver aviso de arriba)
-    command -v fwupdmgr >/dev/null && fwupdmgr refresh && fwupdmgr update
+    command -v fwupdmgr >/dev/null && { fwupdmgr refresh; fwupdmgr update; }
     command -v pipx    >/dev/null && pipx upgrade-all
     command -v uv      >/dev/null && uv tool upgrade --all
     command -v rustup  >/dev/null && rustup update
@@ -24,7 +24,7 @@
     sudo dnf upgrade --refresh -y && sudo dnf autoremove -y
     command -v flatpak >/dev/null && flatpak update -y
     # Firmware: enchufado y con la clave de recuperación a mano (ver aviso de arriba)
-    command -v fwupdmgr >/dev/null && fwupdmgr refresh && fwupdmgr update
+    command -v fwupdmgr >/dev/null && { fwupdmgr refresh; fwupdmgr update; }
     dnf needs-restarting -r >/dev/null || echo "⚠️  Hay que reiniciar: guarda el trabajo y ejecuta «sudo reboot»"
     ```
 === "Windows"

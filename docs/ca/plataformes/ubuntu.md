@@ -13,7 +13,7 @@
 | Només seguretat, automàtica | `unattended-upgrades` |
 | Snaps (Firefox, Thunderbird, LXD... a Ubuntu) | `sudo snap refresh` · `snap refresh --list` |
 | Flatpak (si l'has afegit) | `flatpak update` |
-| Firmware (BIOS, SSD, Thunderbolt, Secure Boot) | `fwupdmgr refresh && fwupdmgr update` — ⚠️ endollat i amb la clau de recuperació: vegeu els [avisos](../especialistes/firmware.md) |
+| Firmware (BIOS, SSD, Thunderbolt, Secure Boot) | `fwupdmgr refresh; fwupdmgr update` — ⚠️ endollat i amb la clau de recuperació: vegeu els [avisos](../especialistes/firmware.md) |
 | Microcodi | paquets `intel-microcode` / `amd64-microcode` (arriben amb `apt`) |
 | ESM i Livepatch (Ubuntu Pro) | `sudo pro attach` · `pro status` · `canonical-livepatch status` |
 | Canvi de versió (24.04 → 26.04) | `sudo do-release-upgrade` (les LTS s'ofereixen després de la primera versió puntual: 26.04.1) |

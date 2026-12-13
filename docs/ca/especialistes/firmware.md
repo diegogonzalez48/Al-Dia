@@ -43,7 +43,7 @@
     mokutil --sb-state
     mokutil --db  | grep -E 'UEFI CA 2023|Windows UEFI CA 2023'
     mokutil --kek | grep 'KEK 2K CA 2023'
-    fwupdmgr refresh && fwupdmgr get-updates      # ofereix «UEFI db» i «UEFI KEK» si el fabricant ho publica
+    fwupdmgr refresh; fwupdmgr get-updates         # ofereix «UEFI db» i «UEFI KEK» si el fabricant ho publica
     sudo fwupdmgr update
     ```
 === "Windows (administrador)"
