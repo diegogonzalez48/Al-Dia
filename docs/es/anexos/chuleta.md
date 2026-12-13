@@ -8,7 +8,10 @@
 
 === "Ubuntu / Debian"
     ```bash
-    sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove --purge -y
+    sudo apt update && sudo apt full-upgrade -y
+    # Limpieza: SOLO se muestra. Revisa la lista: puede incluir algo que usa una web o aplicación tuya.
+    #   Si lo necesitas: sudo apt-mark manual <paquete>   ·   Si todo sobra: sudo apt autoremove (sin --purge)
+    apt-get -s autoremove | grep '^Remv' || echo "Nada que limpiar"
     # Cada herramienta solo si está instalada («command -v»): si no, Ubuntu sugiere instalarla
     command -v snap    >/dev/null && sudo snap refresh
     command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
@@ -21,7 +24,9 @@
     ```
 === "AlmaLinux / RHEL"
     ```bash
-    sudo dnf upgrade --refresh -y && sudo dnf autoremove -y
+    sudo dnf upgrade --refresh -y
+    # Limpieza: SOLO se muestra (responde «N»). Si algo lo usa una aplicación tuya: sudo dnf mark user <paquete>
+    sudo dnf autoremove --assumeno
     command -v flatpak >/dev/null && flatpak update -y
     # Firmware: enchufado y con la clave de recuperación a mano (ver aviso de arriba)
     command -v fwupdmgr >/dev/null && { fwupdmgr refresh; fwupdmgr update; }

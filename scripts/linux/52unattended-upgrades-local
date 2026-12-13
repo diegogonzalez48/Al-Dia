@@ -19,6 +19,7 @@ Unattended-Upgrade::Package-Blacklist {
 
 // Limpieza y registro
 Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+// En un servidor con webs o aplicaciones propias, mejor "false": apt no sabe qué usan ellas.
 Unattended-Upgrade::Remove-New-Unused-Dependencies "true";
 Unattended-Upgrade::SyslogEnable "true";
 

@@ -49,10 +49,12 @@ if hay apt-get; then
   pas "apt: índices" apt-get update
   # full-upgrade instala dependencias nuevas (núcleo nuevo, etc.); «upgrade» a secas no.
   pas "apt: paquetes" apt-get -y -o Dpkg::Options::=--force-confold full-upgrade
-  pas "apt: limpieza" apt-get -y autoremove --purge
+  # Limpieza solo mostrada: autoremove no sabe qué usa una web o aplicación propia (y --purge borra /etc).
+  pas "apt: qué limpiaría (no se borra nada)" apt-get -s autoremove
 elif hay dnf; then
   pas "dnf: paquetes" dnf -y upgrade --refresh
-  pas "dnf: limpieza" dnf -y autoremove
+  # --assumeno termina con código 1 («operación cancelada»): no es un error.
+  pas "dnf: qué limpiaría (no se borra nada)" sh -c 'dnf autoremove --assumeno || true'
 else
   echo "No encuentro apt ni dnf." >&2
 fi

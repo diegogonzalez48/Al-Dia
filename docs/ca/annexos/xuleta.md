@@ -8,7 +8,10 @@
 
 === "Ubuntu / Debian"
     ```bash
-    sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove --purge -y
+    sudo apt update && sudo apt full-upgrade -y
+    # Neteja: NOMÉS es mostra. Revisa la llista: hi pot haver alguna cosa que fa servir una web o aplicació teva.
+    #   Si la necessites: sudo apt-mark manual <paquet>   ·   Si tot sobra: sudo apt autoremove (sense --purge)
+    apt-get -s autoremove | grep '^Remv' || echo "Res a netejar"
     # Cada eina només si està instal·lada («command -v»): si no, Ubuntu suggereix instal·lar-la
     command -v snap    >/dev/null && sudo snap refresh
     command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
@@ -21,7 +24,9 @@
     ```
 === "AlmaLinux / RHEL"
     ```bash
-    sudo dnf upgrade --refresh -y && sudo dnf autoremove -y
+    sudo dnf upgrade --refresh -y
+    # Neteja: NOMÉS es mostra (respon «N»). Si alguna cosa la fa servir una aplicació teva: sudo dnf mark user <paquet>
+    sudo dnf autoremove --assumeno
     command -v flatpak >/dev/null && flatpak update -y
     # Firmware: endollat i amb la clau de recuperació a mà (vegeu l'avís de dalt)
     command -v fwupdmgr >/dev/null && { fwupdmgr refresh; fwupdmgr update; }
