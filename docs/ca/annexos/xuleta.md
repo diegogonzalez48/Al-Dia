@@ -9,12 +9,9 @@
 === "Ubuntu / Debian"
     ```bash
     sudo apt update && sudo apt full-upgrade -y
-    # Neteja: NOMÉS es mostra. Revisa la llista: hi pot haver alguna cosa que fa servir una web o aplicació teva.
-    #   Si la necessites: sudo apt-mark manual <paquet>   ·   Si tot sobra: sudo apt autoremove (sense --purge)
-    apt-get -s autoremove | grep '^Remv' || echo "Res a netejar"
     # Cada eina només si està instal·lada («command -v»): si no, Ubuntu suggereix instal·lar-la
     command -v snap    >/dev/null && sudo snap refresh
-    command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
+    command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y
     # Firmware: endollat i amb la clau de recuperació a mà (vegeu l'avís de dalt)
     command -v fwupdmgr >/dev/null && { fwupdmgr refresh; fwupdmgr update; }
     command -v pipx    >/dev/null && pipx upgrade-all
@@ -25,8 +22,6 @@
 === "AlmaLinux / RHEL"
     ```bash
     sudo dnf upgrade --refresh -y
-    # Neteja: NOMÉS es mostra (respon «N»). Si alguna cosa la fa servir una aplicació teva: sudo dnf mark user <paquet>
-    sudo dnf autoremove --assumeno
     command -v flatpak >/dev/null && flatpak update -y
     # Firmware: endollat i amb la clau de recuperació a mà (vegeu l'avís de dalt)
     command -v fwupdmgr >/dev/null && { fwupdmgr refresh; fwupdmgr update; }
@@ -97,7 +92,7 @@
     ```bash
     sudo softwareupdate --install --all --restart
     mas upgrade
-    brew update && brew upgrade && brew upgrade --cask --greedy && brew cleanup
+    brew update && brew upgrade && brew upgrade --cask --greedy
     "/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app/Contents/MacOS/msupdate" --install
     ```
 === "Android per ADB"
@@ -106,6 +101,41 @@
     adb shell getprop ro.vendor.build.security_patch
     adb shell dumpsys package com.google.android.modulemetadata | grep versionName
     ```
+
+!!! danger "Neteja: sota la teva responsabilitat"
+    Aquestes ordres **no són de seguretat**: un paquet instal·lat que no fas servir continua rebent
+    actualitzacions. Serveixen per recuperar espai (sobretot a `/boot`), però **poden trencar webs o
+    aplicacions pròpies**: el gestor de paquets només sap què demanen *altres paquets*, no què fa servir el teu
+    codi (p. ex. treu `php-mysql` en desinstal·lar phpMyAdmin). **Mira sempre abans la llista** (primera línia
+    de cada bloc) i marca com a teu el que necessitis. Mai `--purge` sense revisar: esborra també la
+    configuració d'`/etc`.
+
+    === "Ubuntu / Debian"
+        ```bash
+        apt-get -s autoremove | grep '^Remv' || echo "Res a netejar"   # 1. què trauria
+        sudo apt-mark manual <paquet>                                  # 2. el que sigui teu, marca'l
+        sudo apt autoremove                                            # 3. netejar (sense --purge)
+        ```
+    === "AlmaLinux / RHEL"
+        ```bash
+        sudo dnf autoremove --assumeno        # 1. què trauria (respon «N»)
+        sudo dnf mark user <paquet>           # 2. el que sigui teu, marca'l
+        sudo dnf autoremove                   # 3. netejar
+        ```
+    === "Flatpak"
+        ```bash
+        flatpak uninstall --unused            # runtimes que cap app Flatpak no fa servir (no toca el sistema)
+        ```
+    === "macOS (Homebrew)"
+        ```bash
+        brew cleanup -n                       # què esborraria
+        brew cleanup && brew autoremove       # versions velles i dependències òrfenes
+        ```
+    === "Docker"
+        ```bash
+        docker image prune                    # només imatges sense etiqueta («dangling»)
+        # docker system prune -a  → esborra TOT el que no estigui en marxa: imatges, xarxes i memòria cau
+        ```
 
 ## Només mirar (sense canviar res)
 

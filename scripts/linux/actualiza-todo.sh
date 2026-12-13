@@ -5,6 +5,8 @@
 # Uso:  ./actualiza-todo.sh                 simulación: lista las órdenes
 #       sudo ./actualiza-todo.sh --aplica   las ejecuta y guarda el registro en /var/log/actualiza-todo/
 #       sudo ./actualiza-todo.sh --aplica --con-firmware   incluye fwupd (puede reiniciar para aplicarlo)
+#       sudo ./actualiza-todo.sh --aplica --con-limpieza   además LIMPIA (autoremove, flatpak --unused):
+#                                                          bajo tu responsabilidad, puede romper webs o apps propias
 #
 # Orden: índices → paquetes del sistema → snap/flatpak → firmware → herramientas del usuario
 # Antes de aplicarlo en un servidor: haz una instantánea (snapshot) o una copia.
@@ -12,11 +14,13 @@
 set -u
 APLICA=0
 FIRMWARE=0
+LIMPIEZA=0
 for a in "$@"; do
   case "$a" in
     --aplica) APLICA=1 ;;
     --con-firmware) FIRMWARE=1 ;;
-    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    --con-limpieza) LIMPIEZA=1 ;;
+    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
     *) echo "Opción desconocida: $a" >&2; exit 2 ;;
   esac
 done
@@ -49,12 +53,14 @@ if hay apt-get; then
   pas "apt: índices" apt-get update
   # full-upgrade instala dependencias nuevas (núcleo nuevo, etc.); «upgrade» a secas no.
   pas "apt: paquetes" apt-get -y -o Dpkg::Options::=--force-confold full-upgrade
-  # Limpieza solo mostrada: autoremove no sabe qué usa una web o aplicación propia (y --purge borra /etc).
-  pas "apt: qué limpiaría (no se borra nada)" apt-get -s autoremove
+  # Limpieza: por defecto solo se muestra; autoremove no sabe qué usa una web o aplicación propia.
+  if [ "$LIMPIEZA" -eq 1 ]; then pas "apt: limpieza (bajo tu responsabilidad)" apt-get -y autoremove
+  else pas "apt: qué limpiaría (no se borra nada; --con-limpieza para hacerlo)" apt-get -s autoremove; fi
 elif hay dnf; then
   pas "dnf: paquetes" dnf -y upgrade --refresh
   # --assumeno termina con código 1 («operación cancelada»): no es un error.
-  pas "dnf: qué limpiaría (no se borra nada)" sh -c 'dnf autoremove --assumeno || true'
+  if [ "$LIMPIEZA" -eq 1 ]; then pas "dnf: limpieza (bajo tu responsabilidad)" dnf -y autoremove
+  else pas "dnf: qué limpiaría (no se borra nada; --con-limpieza para hacerlo)" sh -c 'dnf autoremove --assumeno || true'; fi
 else
   echo "No encuentro apt ni dnf." >&2
 fi
@@ -63,7 +69,7 @@ fi
 hay snap && pas "snap" snap refresh
 if hay flatpak; then
   pas "flatpak: sistema" flatpak update -y --noninteractive
-  pas "flatpak: runtimes huérfanos" flatpak uninstall -y --noninteractive --unused
+  [ "$LIMPIEZA" -eq 1 ] && pas "flatpak: runtimes huérfanos (limpieza)" flatpak uninstall -y --noninteractive --unused
 fi
 
 # 3. Firmware (solo si se pide: algunos equipos reinician para aplicarlo)

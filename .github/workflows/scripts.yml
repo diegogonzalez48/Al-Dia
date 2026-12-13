@@ -64,7 +64,7 @@ jobs:
         run: |
           case "$IMAGEN" in almalinux*) tab='AlmaLinux' ;; *) tab='Ubuntu' ;; esac
           for f in docs/es/anexos/chuleta.md docs/ca/annexos/xuleta.md; do
-            sed -n "/=== \"$tab/,/^=== /p" "$f" | sed -n '/```bash/,/```/p' | sed '1d;$d;s/^    //' > /tmp/bloque.sh
+            sed -n "/^=== \"$tab/,/^=== /p" "$f" | sed -n '/```bash/,/```/p' | sed '1d;$d;s/^    //' > /tmp/bloque.sh
             echo "----- $f ($tab)"; cat /tmp/bloque.sh
             [ -s /tmp/bloque.sh ] || { echo "No encuentro el bloque"; exit 1; }
             bash -n /tmp/bloque.sh

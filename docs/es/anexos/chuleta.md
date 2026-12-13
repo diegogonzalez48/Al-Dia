@@ -9,12 +9,9 @@
 === "Ubuntu / Debian"
     ```bash
     sudo apt update && sudo apt full-upgrade -y
-    # Limpieza: SOLO se muestra. Revisa la lista: puede incluir algo que usa una web o aplicación tuya.
-    #   Si lo necesitas: sudo apt-mark manual <paquete>   ·   Si todo sobra: sudo apt autoremove (sin --purge)
-    apt-get -s autoremove | grep '^Remv' || echo "Nada que limpiar"
     # Cada herramienta solo si está instalada («command -v»): si no, Ubuntu sugiere instalarla
     command -v snap    >/dev/null && sudo snap refresh
-    command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
+    command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y
     # Firmware: enchufado y con la clave de recuperación a mano (ver aviso de arriba)
     command -v fwupdmgr >/dev/null && { fwupdmgr refresh; fwupdmgr update; }
     command -v pipx    >/dev/null && pipx upgrade-all
@@ -25,8 +22,6 @@
 === "AlmaLinux / RHEL"
     ```bash
     sudo dnf upgrade --refresh -y
-    # Limpieza: SOLO se muestra (responde «N»). Si algo lo usa una aplicación tuya: sudo dnf mark user <paquete>
-    sudo dnf autoremove --assumeno
     command -v flatpak >/dev/null && flatpak update -y
     # Firmware: enchufado y con la clave de recuperación a mano (ver aviso de arriba)
     command -v fwupdmgr >/dev/null && { fwupdmgr refresh; fwupdmgr update; }
@@ -97,7 +92,7 @@
     ```bash
     sudo softwareupdate --install --all --restart
     mas upgrade
-    brew update && brew upgrade && brew upgrade --cask --greedy && brew cleanup
+    brew update && brew upgrade && brew upgrade --cask --greedy
     "/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app/Contents/MacOS/msupdate" --install
     ```
 === "Android por ADB"
@@ -106,6 +101,40 @@
     adb shell getprop ro.vendor.build.security_patch
     adb shell dumpsys package com.google.android.modulemetadata | grep versionName
     ```
+
+!!! danger "Limpieza: bajo tu responsabilidad"
+    Estas órdenes **no son de seguridad**: un paquete instalado que no usas sigue recibiendo actualizaciones.
+    Sirven para recuperar espacio (sobre todo en `/boot`), pero **pueden romper webs o aplicaciones propias**:
+    el gestor de paquetes solo sabe qué piden *otros paquetes*, no qué usa tu código (p. ej. quita `php-mysql`
+    al desinstalar phpMyAdmin). **Mira siempre antes la lista** (primera línea de cada bloque) y marca como tuyo
+    lo que necesites. Nunca `--purge` sin revisar: borra también la configuración de `/etc`.
+
+    === "Ubuntu / Debian"
+        ```bash
+        apt-get -s autoremove | grep '^Remv' || echo "Nada que limpiar"   # 1. qué quitaría
+        sudo apt-mark manual <paquete>                                    # 2. lo que sea tuyo, márcalo
+        sudo apt autoremove                                               # 3. limpiar (sin --purge)
+        ```
+    === "AlmaLinux / RHEL"
+        ```bash
+        sudo dnf autoremove --assumeno        # 1. qué quitaría (responde «N»)
+        sudo dnf mark user <paquete>          # 2. lo que sea tuyo, márcalo
+        sudo dnf autoremove                   # 3. limpiar
+        ```
+    === "Flatpak"
+        ```bash
+        flatpak uninstall --unused            # runtimes que ninguna app Flatpak usa (no toca el sistema)
+        ```
+    === "macOS (Homebrew)"
+        ```bash
+        brew cleanup -n                       # qué borraría
+        brew cleanup && brew autoremove       # versiones viejas y dependencias huérfanas
+        ```
+    === "Docker"
+        ```bash
+        docker image prune                    # solo imágenes sin etiqueta («dangling»)
+        # docker system prune -a  → borra TODO lo que no esté en marcha: imágenes, redes y caché
+        ```
 
 ## Solo mirar (sin cambiar nada)
 
