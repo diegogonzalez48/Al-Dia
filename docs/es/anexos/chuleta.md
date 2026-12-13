@@ -9,18 +9,23 @@
 === "Ubuntu / Debian"
     ```bash
     sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove --purge -y
-    sudo snap refresh
-    flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
-    fwupdmgr refresh && fwupdmgr update
-    pipx upgrade-all ; uv tool upgrade --all ; rustup update
-    cat /var/run/reboot-required 2>/dev/null && sudo reboot
+    # Cada herramienta solo si está instalada («command -v»): si no, Ubuntu sugiere instalarla
+    command -v snap    >/dev/null && sudo snap refresh
+    command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
+    # Firmware: enchufado y con la clave de recuperación a mano (ver aviso de arriba)
+    command -v fwupdmgr >/dev/null && fwupdmgr refresh && fwupdmgr update
+    command -v pipx    >/dev/null && pipx upgrade-all
+    command -v uv      >/dev/null && uv tool upgrade --all
+    command -v rustup  >/dev/null && rustup update
+    [ -f /var/run/reboot-required ] && echo "⚠️  Hay que reiniciar: guarda el trabajo y ejecuta «sudo reboot»"
     ```
 === "AlmaLinux / RHEL"
     ```bash
     sudo dnf upgrade --refresh -y && sudo dnf autoremove -y
-    flatpak update -y
-    fwupdmgr refresh && fwupdmgr update
-    dnf needs-restarting -r || sudo reboot
+    command -v flatpak >/dev/null && flatpak update -y
+    # Firmware: enchufado y con la clave de recuperación a mano (ver aviso de arriba)
+    command -v fwupdmgr >/dev/null && fwupdmgr refresh && fwupdmgr update
+    dnf needs-restarting -r >/dev/null || echo "⚠️  Hay que reiniciar: guarda el trabajo y ejecuta «sudo reboot»"
     ```
 === "Windows"
     ```powershell

@@ -3,9 +3,9 @@ name: Prueba los scripts
 on:
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/scripts.yml"]
+    paths: ["scripts/**", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
   pull_request:
-    paths: ["scripts/**", ".github/workflows/scripts.yml"]
+    paths: ["scripts/**", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
   schedule:
     # El día 1 de cada mes: los sistemas cambian aunque los scripts no.
     - cron: "41 5 1 * *"
@@ -56,6 +56,25 @@ jobs:
           bash scripts/linux/actualiza-todo.sh --aplica
           set +e
           bash scripts/linux/inventario-actualizaciones.sh; [ $? -le 1 ]
+
+      # Ejecuta el bloque TAL COMO ESTÁ PUBLICADO en la chuleta (es y ca): lo que se enseña es lo que se prueba.
+      - name: Chuleta publicada (es y ca)
+        env:
+          IMAGEN: ${{ matrix.imagen }}
+        run: |
+          case "$IMAGEN" in almalinux*) tab='AlmaLinux' ;; *) tab='Ubuntu' ;; esac
+          for f in docs/es/anexos/chuleta.md docs/ca/annexos/xuleta.md; do
+            sed -n "/=== \"$tab/,/^=== /p" "$f" | sed -n '/```bash/,/```/p' | sed '1d;$d;s/^    //' > /tmp/bloque.sh
+            echo "----- $f ($tab)"; cat /tmp/bloque.sh
+            [ -s /tmp/bloque.sh ] || { echo "No encuentro el bloque"; exit 1; }
+            bash -n /tmp/bloque.sh
+            # En el contenedor ya somos root y no hay sudo.
+            { echo 'sudo() { "$@"; }'; cat /tmp/bloque.sh; } > /tmp/ejecuta.sh
+            bash /tmp/ejecuta.sh 2>&1 | tee /tmp/salida.txt || true
+            if grep -qiE "command not found|not found, but can be installed|no se encontró la orden" /tmp/salida.txt; then
+              echo "El bloque llama a una herramienta que no está instalada"; exit 1
+            fi
+          done
 
   windows:
     name: Windows Server 2025

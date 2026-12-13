@@ -9,18 +9,23 @@
 === "Ubuntu / Debian"
     ```bash
     sudo apt update && sudo apt full-upgrade -y && sudo apt autoremove --purge -y
-    sudo snap refresh
-    flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
-    fwupdmgr refresh && fwupdmgr update
-    pipx upgrade-all ; uv tool upgrade --all ; rustup update
-    cat /var/run/reboot-required 2>/dev/null && sudo reboot
+    # Cada eina només si està instal·lada («command -v»): si no, Ubuntu suggereix instal·lar-la
+    command -v snap    >/dev/null && sudo snap refresh
+    command -v flatpak >/dev/null && flatpak update -y && flatpak update --user -y && flatpak uninstall --unused -y
+    # Firmware: endollat i amb la clau de recuperació a mà (vegeu l'avís de dalt)
+    command -v fwupdmgr >/dev/null && fwupdmgr refresh && fwupdmgr update
+    command -v pipx    >/dev/null && pipx upgrade-all
+    command -v uv      >/dev/null && uv tool upgrade --all
+    command -v rustup  >/dev/null && rustup update
+    [ -f /var/run/reboot-required ] && echo "⚠️  Cal reiniciar: desa la feina i executa «sudo reboot»"
     ```
 === "AlmaLinux / RHEL"
     ```bash
     sudo dnf upgrade --refresh -y && sudo dnf autoremove -y
-    flatpak update -y
-    fwupdmgr refresh && fwupdmgr update
-    dnf needs-restarting -r || sudo reboot
+    command -v flatpak >/dev/null && flatpak update -y
+    # Firmware: endollat i amb la clau de recuperació a mà (vegeu l'avís de dalt)
+    command -v fwupdmgr >/dev/null && fwupdmgr refresh && fwupdmgr update
+    dnf needs-restarting -r >/dev/null || echo "⚠️  Cal reiniciar: desa la feina i executa «sudo reboot»"
     ```
 === "Windows"
     ```powershell
