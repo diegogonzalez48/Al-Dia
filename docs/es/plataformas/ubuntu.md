@@ -77,7 +77,7 @@ apt-key list 2>/dev/null   # si sale algo, son claves globales antiguas: muével
 | **Linux Mint** | Gestor de actualizaciones propio, Flatpak por defecto, sin snaps |
 | **Kali Linux** | *Rolling*: `sudo apt update && sudo apt full-upgrade` a menudo; nunca a medias |
 | **Raspberry Pi OS** | Debian + firmware del Pi: `sudo rpi-eeprom-update -a` para el EEPROM de arranque |
-| **Proxmox VE 9** | Debian 13 + repositorio de Proxmox: `apt update && apt dist-upgrade` (nunca `apt upgrade` a secas); PVE 8 murió en agosto de 2026 |
+| **Proxmox VE 9** | Debian 13 + repositorio de Proxmox: `apt update && apt dist-upgrade` (nunca `apt upgrade` a secas); PVE 8 murió en agosto de 2026. Repositorios sin suscripción y paso de 8 a 9: [Proxmox](proxmox.md) |
 
 ## Autoevaluación
 

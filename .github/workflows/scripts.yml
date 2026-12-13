@@ -3,9 +3,9 @@ name: Prueba los scripts
 on:
   push:
     branches: [main]
-    paths: ["scripts/**", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
+    paths: ["scripts/**", "docs/*/plataform*/proxmox.md", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
   pull_request:
-    paths: ["scripts/**", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
+    paths: ["scripts/**", "docs/*/plataform*/proxmox.md", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
   schedule:
     # El día 1 de cada mes: los sistemas cambian aunque los scripts no.
     - cron: "41 5 1 * *"
@@ -75,6 +75,52 @@ jobs:
               echo "El bloque llama a una herramienta que no está instalada"; exit 1
             fi
           done
+
+  # Los ficheros de repositorio de Proxmox que publica la web, probados en un Debian limpio:
+  # que apt los lea, que no haya 401 ni errores de firma y que ofrezca proxmox-ve desde pve-no-subscription.
+  proxmox:
+    name: Repositorios Proxmox (${{ matrix.pve }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pve: pve9
+            imagen: "debian:13"
+          - pve: pve8
+            imagen: "debian:12"
+    container: ${{ matrix.imagen }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Claves y repositorios
+        env:
+          PVE: ${{ matrix.pve }}
+        run: |
+          apt-get update -qq && apt-get install -y -qq ca-certificates curl >/dev/null
+          if [ "$PVE" = pve9 ]; then
+            curl -fsSL https://enterprise.proxmox.com/debian/proxmox-archive-keyring-trixie.gpg -o /usr/share/keyrings/proxmox-archive-keyring.gpg
+            cp scripts/proxmox/pve9/*.sources /etc/apt/sources.list.d/
+          else
+            curl -fsSL https://enterprise.proxmox.com/debian/proxmox-release-bookworm.gpg -o /etc/apt/trusted.gpg.d/proxmox-release-bookworm.gpg
+            cp scripts/proxmox/pve8/*.list /etc/apt/sources.list.d/
+          fi
+          ls -l /etc/apt/sources.list.d/
+      - name: apt update sin errores
+        run: |
+          apt-get update 2>&1 | tee /tmp/apt.txt
+          if grep -qE "401|Err:|NO_PUBKEY|not signed|W: GPG" /tmp/apt.txt; then echo "Error en los repositorios"; exit 1; fi
+      - name: proxmox-ve y Ceph vienen de los repositorios sin suscripción
+        run: |
+          apt-cache policy proxmox-ve | tee /tmp/pve.txt
+          grep -q "pve-no-subscription" /tmp/pve.txt
+          grep -qE "Candidate: [0-9]" /tmp/pve.txt
+          apt-cache policy ceph-common | tee /tmp/ceph.txt
+          grep -q "download.proxmox.com/debian/ceph" /tmp/ceph.txt
 
   windows:
     name: Windows Server 2025

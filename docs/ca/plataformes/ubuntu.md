@@ -78,7 +78,7 @@ apt-key list 2>/dev/null   # si surt alguna cosa, són claus globals antigues: m
 | **Linux Mint** | Gestor d'actualitzacions propi, Flatpak per defecte, sense snaps |
 | **Kali Linux** | *Rolling*: `sudo apt update && sudo apt full-upgrade` sovint; mai a mitges |
 | **Raspberry Pi OS** | Debian + firmware del Pi: `sudo rpi-eeprom-update -a` per a l'EEPROM d'arrencada |
-| **Proxmox VE 9** | Debian 13 + repositori de Proxmox: `apt update && apt dist-upgrade` (mai `apt upgrade` sol); PVE 8 va morir l'agost del 2026 |
+| **Proxmox VE 9** | Debian 13 + repositori de Proxmox: `apt update && apt dist-upgrade` (mai `apt upgrade` sol); PVE 8 va morir l'agost del 2026. Repositoris sense subscripció i pas de 8 a 9: [Proxmox](proxmox.md) |
 
 ## Autoavaluació
 

@@ -57,6 +57,7 @@ nav:
           - "Windows 11 y Server": es/plataformas/windows.md
           - "Ubuntu y Debian": es/plataformas/ubuntu.md
           - "AlmaLinux, RHEL y familia": es/plataformas/almalinux.md
+          - "Proxmox VE 8 y 9": es/plataformas/proxmox.md
           - "macOS": es/plataformas/macos.md
           - "iPhone y iPad": es/plataformas/ios.md
           - "Android": es/plataformas/android.md
@@ -86,6 +87,7 @@ nav:
           - "Windows 11 i Server": ca/plataformes/windows.md
           - "Ubuntu i Debian": ca/plataformes/ubuntu.md
           - "AlmaLinux, RHEL i família": ca/plataformes/almalinux.md
+          - "Proxmox VE 8 i 9": ca/plataformes/proxmox.md
           - "macOS": ca/plataformes/macos.md
           - "iPhone i iPad": ca/plataformes/ios.md
           - "Android": ca/plataformes/android.md
