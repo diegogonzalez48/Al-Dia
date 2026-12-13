@@ -55,7 +55,8 @@
     # 0. Qué versión es (Server 2016 muere el 12/1/2027) y si hay WSUS/GPO mandando
     (Get-CimInstance Win32_OperatingSystem).Caption
     Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' -ErrorAction SilentlyContinue | Select-Object WUServer, TargetReleaseVersionInfo
-    # 1. Windows Update: Configuración (con escritorio) o «sconfig» → opción 6 (Server Core)
+    # 1. Windows Update: Configuración (con escritorio), «sconfig» → opción 6 (Server Core)
+    #    o desde la terminal: pestaña «Windows Update en terminal», que en servidores es lo más práctico
     Start-Process 'ms-settings:windowsupdate-action'
     # 2. Firmas de Defender
     Update-MpSignature
@@ -69,8 +70,11 @@
     # 5. Reinicio controlado
     Restart-Computer -Confirm
     ```
-=== "Windows Update en terminal"
-    Con **PSWindowsUpdate**, un módulo de la comunidad (no de Microsoft) de la PowerShell Gallery.
+=== "Windows Update en terminal (11 y Server)"
+    Con **PSWindowsUpdate**, un módulo de la comunidad (no de Microsoft) de la PowerShell Gallery. Funciona
+    igual en **Windows 11 y en Windows Server 2016–2025**, también en Server Core. Si hay **WSUS**, instala lo
+    que el WSUS haya aprobado; `-MicrosoftUpdate` va directo a Microsoft y puede saltarse esa aprobación:
+    en un servidor gestionado, quítalo.
     Consola de **administrador**; el bloque instala el módulo solo si falta.
     ```powershell
     if (-not (Get-Module -ListAvailable PSWindowsUpdate)) {

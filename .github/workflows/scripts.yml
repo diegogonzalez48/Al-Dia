@@ -96,6 +96,7 @@ jobs:
       # (sin abrir Configuración ni reiniciar).
       - name: Chuleta publicada · Windows Server (es y ca)
         shell: powershell
+        timeout-minutes: 8
         run: |
           foreach ($f in 'docs\es\anexos\chuleta.md', 'docs\ca\annexos\xuleta.md') {
             $t = Get-Content $f -Raw -Encoding UTF8
@@ -103,6 +104,8 @@ jobs:
             if (-not $m.Success) { throw "No encuentro la pestaña Windows Server en $f" }
             $codigo = ($m.Groups['c'].Value -split "\r?\n" | ForEach-Object { $_ -replace '^    ', '' } |
                        Where-Object { $_ -notmatch '^(Start-Process|Restart-Computer)' }) -join "`n"
+            # En el runner no se actualizan de verdad sus decenas de programas: solo se listan.
+            $codigo = $codigo -replace 'winget upgrade --all[^\r\n]*', 'winget upgrade --accept-source-agreements --disable-interactivity'
             "----- $f"; $codigo
             $err = $null; [System.Management.Automation.Language.Parser]::ParseInput($codigo, [ref]$null, [ref]$err) | Out-Null
             if ($err) { $err; exit 1 }

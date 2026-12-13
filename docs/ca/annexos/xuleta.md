@@ -55,7 +55,8 @@
     # 0. Quina versió és (Server 2016 mor el 12/1/2027) i si hi ha WSUS/GPO manant
     (Get-CimInstance Win32_OperatingSystem).Caption
     Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' -ErrorAction SilentlyContinue | Select-Object WUServer, TargetReleaseVersionInfo
-    # 1. Windows Update: Configuració (amb escriptori) o «sconfig» → opció 6 (Server Core)
+    # 1. Windows Update: Configuració (amb escriptori), «sconfig» → opció 6 (Server Core)
+    #    o des del terminal: pestanya «Windows Update al terminal», que als servidors és el més pràctic
     Start-Process 'ms-settings:windowsupdate-action'
     # 2. Signatures de Defender
     Update-MpSignature
@@ -69,8 +70,11 @@
     # 5. Reinici controlat
     Restart-Computer -Confirm
     ```
-=== "Windows Update al terminal"
-    Amb **PSWindowsUpdate**, un mòdul de la comunitat (no de Microsoft) de la PowerShell Gallery.
+=== "Windows Update al terminal (11 i Server)"
+    Amb **PSWindowsUpdate**, un mòdul de la comunitat (no de Microsoft) de la PowerShell Gallery. Funciona
+    igual a **Windows 11 i a Windows Server 2016–2025**, també a Server Core. Si hi ha **WSUS**, instal·la el
+    que el WSUS hagi aprovat; `-MicrosoftUpdate` va directe a Microsoft i es pot saltar aquesta aprovació:
+    en un servidor gestionat, treu-lo.
     Consola d'**administrador**; el bloc instal·la el mòdul només si falta.
     ```powershell
     if (-not (Get-Module -ListAvailable PSWindowsUpdate)) {
