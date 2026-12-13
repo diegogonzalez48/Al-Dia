@@ -116,7 +116,8 @@
 | Windows: último parche | `Get-HotFix \| Sort-Object InstalledOn -Desc \| Select -First 3` |
 | Defender | `Get-MpComputerStatus \| Select AntivirusSignatureAge, AMProductVersion` |
 | macOS | `softwareupdate --list` · `brew outdated --greedy` · `mas outdated` |
-| Python / Node | `pip list --outdated` · `npm outdated -g` · `pip-audit` |
+| Python (lo tuyo, no lo de apt) | `pip list --outdated --user` · `pipx list` · dentro de cada entorno: `pip list --outdated` y `pip-audit` |
+| Node | `npm outdated -g` |
 | Docker | `docker image ls` · `docker compose pull --dry-run` |
 | Vagrant | `vagrant box outdated --global` |
 

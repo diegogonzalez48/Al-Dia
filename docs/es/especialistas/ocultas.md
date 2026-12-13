@@ -17,7 +17,7 @@
 
 | Herramienta | Ver | Actualizar | Buena práctica |
 | --- | --- | --- | --- |
-| **pip** | `pip list --outdated` | dentro de un entorno virtual: `pip install -U paquete` | Desde Ubuntu 23.04 y Debian 12, `pip install` fuera de un entorno da `externally-managed-environment` (PEP 668): es **a propósito**. No uses `--break-system-packages` |
+| **pip** | dentro del entorno: `pip list --outdated` (fuera, `--user`). **Nunca** lo uses para juzgar el Python del sistema: sus paquetes los pone apt con versiones congeladas y parcheadas | dentro de un entorno virtual: `pip install -U paquete` | Desde Ubuntu 23.04 y Debian 12, `pip install` fuera de un entorno da `externally-managed-environment` (PEP 668): es **a propósito**. No uses `--break-system-packages` |
 | **pipx** | `pipx list` | `pipx upgrade-all` | Para herramientas de línea de órdenes (cada una en su entorno) |
 | **uv** | `uv tool list` | `uv tool upgrade --all` · `uv self update` | Muy rápido; también gestiona versiones de Python (`uv python upgrade`) |
 | **pip-audit** | `pip-audit` | — | Busca vulnerabilidades conocidas en un entorno o `requirements.txt` |

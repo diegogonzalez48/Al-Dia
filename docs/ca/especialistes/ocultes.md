@@ -17,7 +17,7 @@
 
 | Eina | Veure | Actualitzar | Bona pràctica |
 | --- | --- | --- | --- |
-| **pip** | `pip list --outdated` | dins d'un entorn virtual: `pip install -U paquet` | Des d'Ubuntu 23.04 i Debian 12, `pip install` fora d'un entorn dona `externally-managed-environment` (PEP 668): és **expressament**. No facis servir `--break-system-packages` |
+| **pip** | dins de l'entorn: `pip list --outdated` (fora, `--user`). **Mai** no el facis servir per jutjar el Python del sistema: els seus paquets els posa apt amb versions congelades i amb pedaços aplicats | dins d'un entorn virtual: `pip install -U paquet` | Des d'Ubuntu 23.04 i Debian 12, `pip install` fora d'un entorn dona `externally-managed-environment` (PEP 668): és **expressament**. No facis servir `--break-system-packages` |
 | **pipx** | `pipx list` | `pipx upgrade-all` | Per a eines de línia d'ordres (cadascuna en el seu entorn) |
 | **uv** | `uv tool list` | `uv tool upgrade --all` · `uv self update` | Molt ràpid; també gestiona versions de Python (`uv python upgrade`) |
 | **pip-audit** | `pip-audit` | — | Busca vulnerabilitats conegudes en un entorn o un `requirements.txt` |
