@@ -40,6 +40,12 @@
 
     Si el clúster encara és a Squid, deixa `ceph-squid` fins que segueixis la guia oficial de Squid → Tentacle.
 
+    !!! danger "Mai `ceph-squid` i `ceph-tentacle` actius alhora"
+        apt tria sempre la versió més nova: qualsevol `apt dist-upgrade` saltaria de Squid a Tentacle sense
+        seguir la guia de Ceph. Deixa'n **un**: sense clúster Ceph (`pveceph status` diu que no està
+        configurat), només `ceph-tentacle`; amb clúster a Squid, només `ceph-squid` fins que el migris.
+        Al web: **Node → Updates → Repositories**, selecciona la línia i prem **Disable**.
+
 4. Comprova-ho:
 
     ```bash
