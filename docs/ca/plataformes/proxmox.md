@@ -6,6 +6,11 @@
     **sempre** amb `apt dist-upgrade` (mai `apt upgrade` sol). **Proxmox VE 8 va morir l'agost del 2026**:
     si encara en tens algun, passa'l a 9.
 
+!!! tip "Vols aprendre Proxmox des del principi?"
+    Aquesta pàgina només tracta les **actualitzacions**. La formació completa (màquines virtuals, contenidors i
+    `pveam`, Windows amb VirtIO, Proxmox Backup Server, TrueNAS i el maquinari mínim) és a
+    [Virtualització i emmagatzematge](../virtualitzacio/proxmox-ve.md).
+
 !!! warning "Sense subscripció = sense la capa extra de proves"
     Proxmox **no recomana** `pve-no-subscription` en servidors de producció: els seus paquets arriben abans
     i no sempre estan tan provats com els d'*enterprise*. Per a una aula, un laboratori o casa és el normal;

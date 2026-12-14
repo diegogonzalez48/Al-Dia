@@ -3,9 +3,9 @@ name: Prueba los scripts
 on:
   push:
     branches: [main]
-    paths: ["scripts/**", "docs/*/plataform*/proxmox.md", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
+    paths: ["scripts/**", "docs/*/plataform*/proxmox.md", "docs/*/virtuali*/**", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
   pull_request:
-    paths: ["scripts/**", "docs/*/plataform*/proxmox.md", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
+    paths: ["scripts/**", "docs/*/plataform*/proxmox.md", "docs/*/virtuali*/**", "docs/*/anexos/chuleta.md", "docs/*/annexos/xuleta.md", ".github/workflows/scripts.yml"]
   schedule:
     # El día 1 de cada mes: los sistemas cambian aunque los scripts no.
     - cron: "41 5 1 * *"
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: shellcheck -S warning scripts/linux/*.sh scripts/android/*.sh
+      - run: shellcheck -S warning scripts/linux/*.sh scripts/android/*.sh scripts/proxmox/*.sh
       - run: shellcheck -s bash -S warning scripts/macos/*.sh
 
   linux:
@@ -56,6 +56,21 @@ jobs:
           bash scripts/linux/actualiza-todo.sh --aplica
           set +e
           bash scripts/linux/inventario-actualizaciones.sh; [ $? -le 1 ]
+
+      # Solo lee: en un contenedor da avisos (sin VT-x, sin lspci...), pero no puede fallar.
+      - name: Comprobación de hardware para Proxmox/PBS/TrueNAS
+        run: |
+          set +e
+          bash scripts/proxmox/comprueba-nodo.sh; codigo=$?
+          echo "código de salida: $codigo"
+          [ "$codigo" -le 1 ]
+      - name: Simulación de crea-vm-windows
+        run: |
+          bash scripts/proxmox/crea-vm-windows.sh --tipo win11 --vmid 201 --iso Win11.iso | tee /tmp/vm.txt
+          grep -q "pre-enrolled-keys=1" /tmp/vm.txt && grep -q "version=v2.0" /tmp/vm.txt
+          bash scripts/proxmox/crea-vm-windows.sh --tipo ws2025 --vmid 110 --nombre dc01 --vlan 10 --iso WS2025.iso | grep -q "tag=10"
+          # Debe negarse a crear una VM con una CPU sin SSE4.2/POPCNT.
+          if bash scripts/proxmox/crea-vm-windows.sh --vmid 1 --iso x --cpu kvm64; then exit 1; fi
 
       # Ejecuta el bloque TAL COMO ESTÁ PUBLICADO en la chuleta (es y ca): lo que se enseña es lo que se prueba.
       - name: Chuleta publicada (es y ca)
@@ -92,6 +107,8 @@ jobs:
             imagen: "debian:13"
           - pve: pve8
             imagen: "debian:12"
+          - pve: pbs4
+            imagen: "debian:13"
     container: ${{ matrix.imagen }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -102,9 +119,9 @@ jobs:
           PVE: ${{ matrix.pve }}
         run: |
           apt-get update -qq && apt-get install -y -qq ca-certificates curl >/dev/null
-          if [ "$PVE" = pve9 ]; then
+          if [ "$PVE" = pve9 ] || [ "$PVE" = pbs4 ]; then
             curl -fsSL https://enterprise.proxmox.com/debian/proxmox-archive-keyring-trixie.gpg -o /usr/share/keyrings/proxmox-archive-keyring.gpg
-            cp scripts/proxmox/pve9/*.sources /etc/apt/sources.list.d/
+            cp "scripts/proxmox/$PVE"/*.sources /etc/apt/sources.list.d/
           else
             curl -fsSL https://enterprise.proxmox.com/debian/proxmox-release-bookworm.gpg -o /etc/apt/trusted.gpg.d/proxmox-release-bookworm.gpg
             cp scripts/proxmox/pve8/*.list /etc/apt/sources.list.d/
@@ -114,8 +131,18 @@ jobs:
         run: |
           apt-get update 2>&1 | tee /tmp/apt.txt
           if grep -qE "401|Err:|NO_PUBKEY|not signed|W: GPG" /tmp/apt.txt; then echo "Error en los repositorios"; exit 1; fi
-      - name: proxmox-ve y Ceph vienen de los repositorios sin suscripción
+      - name: proxmox-ve y Ceph (o PBS y su cliente) vienen de los repositorios sin suscripción
+        env:
+          PVE: ${{ matrix.pve }}
         run: |
+          if [ "$PVE" = pbs4 ]; then
+            apt-cache policy proxmox-backup-server | tee /tmp/pbs.txt
+            grep -q "pbs-no-subscription" /tmp/pbs.txt
+            grep -qE "Candidate: [0-9]" /tmp/pbs.txt
+            apt-cache policy proxmox-backup-client | tee /tmp/cli.txt
+            grep -qE "Candidate: [0-9]" /tmp/cli.txt
+            exit 0
+          fi
           apt-cache policy proxmox-ve | tee /tmp/pve.txt
           grep -q "pve-no-subscription" /tmp/pve.txt
           grep -qE "Candidate: [0-9]" /tmp/pve.txt
@@ -135,9 +162,17 @@ jobs:
       - name: Sintaxis
         shell: pwsh
         run: |
-          $err = $null
-          [System.Management.Automation.Language.Parser]::ParseFile("$PWD\scripts\windows\Inventario-Actualizaciones.ps1", [ref]$null, [ref]$err) | Out-Null
-          if ($err) { $err; exit 1 }
+          foreach ($f in Get-ChildItem scripts\windows\*.ps1) {
+            $err = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$null, [ref]$err) | Out-Null
+            if ($err) { $f.Name; $err; exit 1 }
+          }
+      # El runner no es una VM de Proxmox: dará avisos (sin VirtIO), pero no puede fallar.
+      - name: Comprueba-VM-Proxmox con Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          .\scripts\windows\Comprueba-VM-Proxmox.ps1
+          if ($LASTEXITCODE -gt 1) { exit 1 } else { exit 0 }
       # El runner es Windows Server 2025: se ejecuta la pestaña «Windows Server» publicada en la chuleta
       # (sin abrir Configuración ni reiniciar).
       - name: Chuleta publicada · Windows Server (es y ca)

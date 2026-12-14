@@ -21,7 +21,9 @@ de aplicaciones, los paquetes de Python, las extensiones del navegador, el route
                               │
  🟡 Mapa de capas ─► Windows · Ubuntu · AlmaLinux · macOS · iPhone · Android · Samsung
                               │
- 🔴 Firmware ─► Capas ocultas ─► Proceso ─► Laboratorios 1–4
+ 🟡 Virtualización ─► Hardware · Proxmox VE · Windows en Proxmox · PBS · TrueNAS
+                              │
+ 🔴 Firmware ─► Capas ocultas ─► Proceso ─► Laboratorios 1–5
 ```
 
 !!! tip "Cómo usar la web"
@@ -43,4 +45,4 @@ de aplicaciones, los paquetes de Python, las extensiones del navegador, el route
   plano** y macOS 26 Tahoe es el último para Mac con Intel. → [macOS](plataformas/macos.md)
 - **Ubuntu 26.04 LTS** trae `sudo-rs` y coreutils en Rust, y **AlmaLinux 10.3** salió el 16/11/2026.
 
-*Autor: Diego González · Licencia del contenido: CC BY-SA 4.0 · Estado revisado el 12/12/2026.*
+*Autor: Diego González · Licencia del contenido: CC BY-SA 4.0 · Estado revisado el 14/12/2026.*

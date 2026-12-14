@@ -62,6 +62,12 @@ nav:
           - "iPhone y iPad": es/plataformas/ios.md
           - "Android": es/plataformas/android.md
           - "Samsung Galaxy": es/plataformas/samsung.md
+      - "Virtualización y almacenamiento":
+          - "Hardware mínimo y controladores antiguos": es/virtualizacion/hardware.md
+          - "Proxmox VE 9.3: formación": es/virtualizacion/proxmox-ve.md
+          - "Windows 11 y Server 2025 en Proxmox": es/virtualizacion/windows-proxmox.md
+          - "Proxmox Backup Server 4.2": es/virtualizacion/pbs.md
+          - "TrueNAS 27": es/virtualizacion/truenas.md
       - "Nivel 3 · Especialista":
           - "Firmware y Secure Boot": es/especialistas/firmware.md
           - "Capas ocultas: pip, npm, snap, flatpak...": es/especialistas/ocultas.md
@@ -71,6 +77,7 @@ nav:
           - "Lab 2 · Automatizar y saber volver atrás (Linux)": es/laboratorios/lab2-automatizar.md
           - "Lab 3 · Windows a fondo": es/laboratorios/lab3-windows.md
           - "Lab 4 · Móviles: Android, Samsung e iPhone": es/laboratorios/lab4-moviles.md
+          - "Lab 5 · Proxmox, PBS y TrueNAS: de cero a 3-2-1": es/laboratorios/lab5-proxmox.md
       - "Anexos":
           - "Chuleta de órdenes": es/anexos/chuleta.md
           - "Problemas frecuentes": es/anexos/problemas.md
@@ -92,6 +99,12 @@ nav:
           - "iPhone i iPad": ca/plataformes/ios.md
           - "Android": ca/plataformes/android.md
           - "Samsung Galaxy": ca/plataformes/samsung.md
+      - "Virtualització i emmagatzematge":
+          - "Maquinari mínim i controladors antics": ca/virtualitzacio/maquinari.md
+          - "Proxmox VE 9.3: formació": ca/virtualitzacio/proxmox-ve.md
+          - "Windows 11 i Server 2025 a Proxmox": ca/virtualitzacio/windows-proxmox.md
+          - "Proxmox Backup Server 4.2": ca/virtualitzacio/pbs.md
+          - "TrueNAS 27": ca/virtualitzacio/truenas.md
       - "Nivell 3 · Especialista":
           - "Firmware i Secure Boot": ca/especialistes/firmware.md
           - "Capes ocultes: pip, npm, snap, flatpak...": ca/especialistes/ocultes.md
@@ -101,6 +114,7 @@ nav:
           - "Lab 2 · Automatitzar i saber tornar enrere (Linux)": ca/laboratoris/lab2-automatitzar.md
           - "Lab 3 · Windows a fons": ca/laboratoris/lab3-windows.md
           - "Lab 4 · Mòbils: Android, Samsung i iPhone": ca/laboratoris/lab4-mobils.md
+          - "Lab 5 · Proxmox, PBS i TrueNAS: de zero a 3-2-1": ca/laboratoris/lab5-proxmox.md
       - "Annexos":
           - "Xuleta d'ordres": ca/annexos/xuleta.md
           - "Problemes freqüents": ca/annexos/problemes.md
