@@ -11,6 +11,7 @@
     - Maquinari i problemes amb targetes antigues: [Maquinari mínim i controladors antics](maquinari.md).
     - Repositoris sense subscripció i actualitzacions: [Proxmox VE 8 i 9](../plataformes/proxmox.md).
     - Windows a les VM: [Windows 11 i Server 2025 a Proxmox](windows-proxmox.md).
+    - Agent QEMU i VirtIO a Linux, Windows i contenidors: [Guest additions](agent-convidats.md).
 
 ## Què hi ha de nou a la 9.3 (25/11/2026)
 

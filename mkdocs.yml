@@ -66,6 +66,7 @@ nav:
           - "Hardware mínimo y controladores antiguos": es/virtualizacion/hardware.md
           - "Proxmox VE 9.3: formación": es/virtualizacion/proxmox-ve.md
           - "Windows 11 y Server 2025 en Proxmox": es/virtualizacion/windows-proxmox.md
+          - "Guest additions: agente QEMU y VirtIO (VM y CT)": es/virtualizacion/agente-invitados.md
           - "Proxmox Backup Server 4.2": es/virtualizacion/pbs.md
           - "TrueNAS 27": es/virtualizacion/truenas.md
       - "Nivel 3 · Especialista":
@@ -103,6 +104,7 @@ nav:
           - "Maquinari mínim i controladors antics": ca/virtualitzacio/maquinari.md
           - "Proxmox VE 9.3: formació": ca/virtualitzacio/proxmox-ve.md
           - "Windows 11 i Server 2025 a Proxmox": ca/virtualitzacio/windows-proxmox.md
+          - "Guest additions: agent QEMU i VirtIO (VM i CT)": ca/virtualitzacio/agent-convidats.md
           - "Proxmox Backup Server 4.2": ca/virtualitzacio/pbs.md
           - "TrueNAS 27": ca/virtualitzacio/truenas.md
       - "Nivell 3 · Especialista":
