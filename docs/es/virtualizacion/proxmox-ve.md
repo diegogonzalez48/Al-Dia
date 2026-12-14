@@ -12,6 +12,7 @@
     - Repositorios sin suscripción y actualizaciones: [Proxmox VE 8 y 9](../plataformas/proxmox.md).
     - Windows en las VM: [Windows 11 y Server 2025 en Proxmox](windows-proxmox.md).
     - Agente QEMU y VirtIO en Linux, Windows y contenedores: [Guest additions](agente-invitados.md).
+    - Un pool ZFS por disco, averías, bloqueos y cambio de disco: [Discos ZFS independientes](zfs-discos.md).
 
 ## Qué hay de nuevo en la 9.3 (25/11/2026)
 

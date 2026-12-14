@@ -65,6 +65,7 @@ nav:
       - "Virtualización y almacenamiento":
           - "Hardware mínimo y controladores antiguos": es/virtualizacion/hardware.md
           - "Proxmox VE 9.3: formación": es/virtualizacion/proxmox-ve.md
+          - "Discos ZFS independientes: averías, bloqueos y migración": es/virtualizacion/zfs-discos.md
           - "Windows 11 y Server 2025 en Proxmox": es/virtualizacion/windows-proxmox.md
           - "Guest additions: agente QEMU y VirtIO (VM y CT)": es/virtualizacion/agente-invitados.md
           - "Proxmox Backup Server 4.2": es/virtualizacion/pbs.md
@@ -103,6 +104,7 @@ nav:
       - "Virtualització i emmagatzematge":
           - "Maquinari mínim i controladors antics": ca/virtualitzacio/maquinari.md
           - "Proxmox VE 9.3: formació": ca/virtualitzacio/proxmox-ve.md
+          - "Discos ZFS independents: avaries, bloquejos i migració": ca/virtualitzacio/zfs-discos.md
           - "Windows 11 i Server 2025 a Proxmox": ca/virtualitzacio/windows-proxmox.md
           - "Guest additions: agent QEMU i VirtIO (VM i CT)": ca/virtualitzacio/agent-convidats.md
           - "Proxmox Backup Server 4.2": ca/virtualitzacio/pbs.md

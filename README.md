@@ -14,7 +14,7 @@ sistemas con soporte, a punto de morir y muertos.
 | --- | --- |
 | 🟢 Nivel 1 | Por qué actualizar, diez hábitos y receta por dispositivo, avisos de seguridad (copias, cifrado, actualizaciones falsas, cadena de suministro, retirar aparatos), ciclo de vida |
 | 🟡 Nivel 2 | Mapa de las 12 capas y una página por plataforma |
-| 🟡 Virtualización | Hardware mínimo y controladores antiguos, Proxmox VE 9.3 (VM, contenedores, `pveam`), Windows 11 26H2 y Server 2025 con VirtIO, agente QEMU en VM Linux/Windows y contenedores, Proxmox Backup Server 4.2, TrueNAS 27 |
+| 🟡 Virtualización | Hardware mínimo y controladores antiguos, Proxmox VE 9.3 (VM, contenedores, `pveam`), Windows 11 26H2 y Server 2025 con VirtIO, agente QEMU en VM Linux/Windows y contenedores, discos ZFS independientes (averías, bloqueos y migración), Proxmox Backup Server 4.2, TrueNAS 27 |
 | 🔴 Nivel 3 | Firmware y Secure Boot, capas ocultas, proceso profesional de parcheo |
 | Laboratorios | Inventario Linux, automatizar y volver atrás, Windows a fondo, móviles, Proxmox + PBS + TrueNAS |
 | Anexos | Chuleta, problemas frecuentes, calendario y fuentes de avisos |
@@ -33,6 +33,7 @@ Todo está en [`scripts/`](scripts/) y la web lo incluye tal cual (`pymdownx.sni
 | `macos/inventario-macos.sh` | macOS | softwareupdate, XProtect, ajustes automáticos, App Store, Homebrew, Microsoft AutoUpdate, Sparkle |
 | `proxmox/comprueba-nodo.sh` | Cualquier Linux, Proxmox VE, PBS | ¿Sirve el hardware para Proxmox VE 9, PBS 4 y TrueNAS 27? Nivel x86-64, RAID, tarjetas problemáticas; y las VM Windows (TPM, certificados 2023, agente) |
 | `proxmox/comprueba-agentes.sh` | Proxmox VE 9 | Agente QEMU de cada VM (responde, versión, discos congelados, IP), hardware VirtIO y contenedores (privilegios, nesting, `.pve-ignore`) |
+| `proxmox/comprueba-zfs.sh` | Proxmox VE, PBS | Salud de los pools ZFS (errores, ficheros dañados, último scrub, SMART) y VM/CT bloqueados |
 | `proxmox/crea-vm-windows.sh` | Proxmox VE 9 | Crea una VM Windows 11 / Server 2025 bien configurada (simula por defecto) |
 | `windows/Comprueba-VM-Proxmox.ps1` | Windows en Proxmox | VirtIO, agente QEMU, TPM, Secure Boot 2023, SSE4.2 |
 | `android/comprueba-android.sh` | Android y Samsung (por ADB) | Niveles de parche, Google Play system update, servicios de Google, Galaxy Store, Auto Blocker |
