@@ -61,7 +61,7 @@ zensical serve          # http://127.0.0.1:8000
 
 | Componente | Versión fijada | Fin de soporte |
 | --- | --- | --- |
-| Zensical | 0.1.5 (beta, MIT) | — |
+| Zensical | 0.1.8 (beta, MIT) | — |
 | Python (CI) | 3.14 | 31/10/2030 |
 | Runner | `ubuntu-26.04` | 29/05/2031 |
 | Actions | fijadas por SHA | Node 24: 30/04/2028 |
