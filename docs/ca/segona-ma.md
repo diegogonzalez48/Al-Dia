@@ -116,7 +116,7 @@ desapareixen en apagar. La prova de calor posa el processador al màxim: fes-la 
     fred però la velocitat (MHz) és molt baixa, no està ben refrigerat: està **frenat** (mode d'energia o carregador fluix).
 === "Linux: xifratge i RAM"
     ```bash
-    lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS               # surt crypto_LUKS? = xifrat
+    lsblk -e7 -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS           # surt crypto_LUKS? = xifrat
     cat /sys/class/tpm/tpm0/tpm_version_major                # 2 = TPM 2.0
     systemctl --failed --no-pager                            # 0 = cap servei ha fallat
     sudo apt install -y stress-ng
@@ -124,7 +124,7 @@ desapareixen en apagar. La prova de calor posa el processador al màxim: fes-la 
     ```
 
     La RAM està bé si acaba amb `failed: 0` i `successful run completed`. Tanca abans els teus programes. És una prova
-    ràpida: si l'equip es penja de tant en tant, passa **Memtest86+** una nit. El xifratge importa quan el portàtil ja és teu.
+    ràpida i parcial (només revisa part de la RAM lliure): si l'equip es penja de tant en tant, passa **Memtest86+** una nit. El xifratge importa quan el portàtil ja és teu.
 === "Windows (administrador)"
     ```powershell
     # Consola de PowerShell com a ADMINISTRADOR. Només crea un informe de bateria a la carpeta temporal
@@ -191,6 +191,15 @@ Els límits de bateria, disc i temperatura són **orientatius**, per negociar o 
 7. Posa **contrasenya de supervisor** a la BIOS. Desa-la al gestor de contrasenyes: si la perds, et pot costar la placa.
 8. **Desa fora del portàtil** la clau de recuperació del xifratge i la factura.
 9. Passa l'[inventari](laboratoris/lab1-inventari.md) i apunta't la revisió mensual.
+
+!!! tip "Ja has esborrat Windows i falta un firmware que només surt per a Windows?"
+    No cal reinstal·lar-lo al portàtil: arrenca un **Windows instal·lat en un SSD extern**, instal·la el paquet del
+    fabricant per al **teu model exacte**, reinicia i desconnecta l'SSD. Provat amb l'Intel ME d'un ThinkPad L14 Gen 2.
+
+    - Si el Windows ofereix **formatar o inicialitzar** el disc intern, digues que **no**: no entén el xifratge de Linux i l'esborraries.
+    - Tingues a mà la clau del xifratge i el carregador endollat.
+    - No desis res privat en aquest SSD si no està xifrat.
+    - De tornada a Linux, comprova la versió amb les ordres de la pestanya de firmware.
 
 !!! danger "Firmware: només el del teu model exacte"
     No instal·lis mai el paquet d'un model «gairebé igual», encara que tingui el mateix número de versió. Portàtil
