@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">El cicle, i els tres anells</title>
+<desc id="d">Vuit passos: inventari, avisos, prioritzar, provar, desplegar per anells, verificar, informar i excepcions. Els anells són l&#x27;equip de TI, un pilot del 5 al 10 per cent i, al final, tothom.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker></defs>
+<rect x="1" y="1" width="798" height="498" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">El cicle, i els tres anells</text>
+<rect x="28" y="60" width="156" height="48" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<circle cx="52" cy="84" r="13" fill="#00695c"/>
+<text x="52" y="89" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="74" y="89" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Inventari</text>
+<polyline points="184,84 222,84" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="224" y="60" width="156" height="48" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<circle cx="248" cy="84" r="13" fill="#00695c"/>
+<text x="248" y="89" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="270" y="89" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Avisos</text>
+<polyline points="380,84 418,84" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="420" y="60" width="156" height="48" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<circle cx="444" cy="84" r="13" fill="#00695c"/>
+<text x="444" y="89" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="466" y="89" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Prioritzar</text>
+<polyline points="576,84 614,84" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="616" y="60" width="156" height="48" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<circle cx="640" cy="84" r="13" fill="#00695c"/>
+<text x="640" y="89" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="662" y="89" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Provar</text>
+<polyline points="694,108 694,140" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="616" y="142" width="156" height="48" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.6"/>
+<circle cx="640" cy="166" r="13" fill="#a34700"/>
+<text x="640" y="171" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<text x="662" y="171" font-size="15" fill="#a34700" text-anchor="start" font-weight="700">Desplegar</text>
+<polyline points="616,166 578,166" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="420" y="142" width="156" height="48" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<circle cx="444" cy="166" r="13" fill="#00695c"/>
+<text x="444" y="171" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">6</text>
+<text x="466" y="171" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Verificar</text>
+<polyline points="420,166 382,166" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="224" y="142" width="156" height="48" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<circle cx="248" cy="166" r="13" fill="#00695c"/>
+<text x="248" y="171" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">7</text>
+<text x="270" y="171" font-size="15" fill="#00695c" text-anchor="start" font-weight="700">Informar</text>
+<polyline points="224,166 186,166" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="28" y="142" width="156" height="48" rx="9" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.6"/>
+<circle cx="52" cy="166" r="13" fill="#6a3d9a"/>
+<text x="52" y="171" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">8</text>
+<text x="74" y="171" font-size="15" fill="#6a3d9a" text-anchor="start" font-weight="700">Excepcions</text>
+<polyline points="106,142 106,110" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<polyline points="106,206 694,206" fill="none" stroke="#c3d0d4" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="28" y="236" font-size="16" fill="#a34700" text-anchor="start" font-weight="700">El pas 5, de prop</text>
+<circle cx="140" cy="342" r="92" fill="#e3f3e4" stroke="#2e7d32" stroke-width="2"/>
+<circle cx="140" cy="342" r="62" fill="#fff3cd" stroke="#8a6100" stroke-width="2"/>
+<circle cx="140" cy="342" r="30" fill="#fdeedd" stroke="#a34700" stroke-width="2"/>
+<text x="140" y="347" font-size="16" fill="#a34700" text-anchor="middle" font-weight="700">0</text>
+<text x="140" y="300" font-size="16" fill="#8a6100" text-anchor="middle" font-weight="700">1</text>
+<text x="140" y="268" font-size="16" fill="#2e7d32" text-anchor="middle" font-weight="700">2</text>
+<rect x="262" y="252" width="5" height="44" rx="2" fill="#a34700" stroke="#a34700" stroke-width="1.5"/>
+<text x="280" y="270" font-size="15" fill="#a34700" text-anchor="start" font-weight="700">Anell 0 · Informàtica</text>
+<text x="280" y="290" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Els equips de qui els sap arreglar.</text>
+<rect x="262" y="310" width="5" height="44" rx="2" fill="#8a6100" stroke="#8a6100" stroke-width="1.5"/>
+<text x="280" y="328" font-size="15" fill="#8a6100" text-anchor="start" font-weight="700">Anell 1 · Pilot, del 5 al 10 %</text>
+<text x="280" y="348" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Gent de cada departament, avisada.</text>
+<rect x="262" y="368" width="5" height="44" rx="2" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="280" y="386" font-size="15" fill="#2e7d32" text-anchor="start" font-weight="700">Anell 2 · Tothom</text>
+<text x="280" y="406" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Amb finestra de manteniment.</text>
+<rect x="568" y="262" width="204" height="132" rx="9" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="670" y="290" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700">Falla alguna cosa?</text>
+<text x="670" y="313" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">No es passa a</text>
+<text x="670" y="332" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">l&#x27;anell següent.</text>
+<text x="670" y="351" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">Es torna enrere</text>
+<text x="670" y="370" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">i s&#x27;investiga.</text>
+<rect x="28" y="446" width="744" height="40" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="470" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">El que ja s&#x27;està explotant i és a Internet no espera setmanes: els mateixos anells, en hores.</text>
+</svg>

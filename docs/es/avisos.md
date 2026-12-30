@@ -18,6 +18,8 @@
 
 ## 2. Actualizaciones falsas y soporte técnico falso
 
+[![Por dónde llegan las actualizaciones de verdad y las falsas](../assets/images/es/verdadera-falsa.svg){ width="800" loading=lazy }](../assets/images/es/verdadera-falsa.svg)
+
 Es el uso de la palabra «actualización» como **cebo**. Las de verdad llegan desde **Ajustes**, desde
 la **tienda** o desde el **menú del propio programa**. Desconfía siempre de:
 

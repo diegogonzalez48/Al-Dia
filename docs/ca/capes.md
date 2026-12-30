@@ -7,6 +7,8 @@
 
 ## Les dotze capes
 
+[![Les dotze capes, amb les que s'actualitzen soles i les que no](../assets/images/ca/doce-capas.svg){ width="800" loading=lazy }](../assets/images/ca/doce-capas.svg)
+
 | # | Capa | Exemples | S'actualitza sola? |
 | --- | --- | --- | --- |
 | 1 | **Firmware** | BIOS/UEFI, microcodi de la CPU, SSD, Thunderbolt, BMC/IPMI, mòdem del mòbil | Poques vegades. `fwupd`, Windows Update (alguns fabricants) o l'eina del fabricant |
@@ -31,9 +33,7 @@ rellotges, auriculars... cadascun amb el seu firmware.
 2. **Per on s'actualitza?** (canal) — i si no té canal, el substitueixo per una cosa que en tingui?
 3. **Com sé que ha funcionat?** (verificació) — versió, reinici, registre.
 
-```text
- inventari ──► canal ──► actualitzar ──► reiniciar ──► verificar ──► (tornar enrere si falla)
-```
+[![Inventari, canal, actualitzar, reiniciar i verificar](../assets/images/ca/cinco-pasos.svg){ width="800" loading=lazy }](../assets/images/ca/cinco-pasos.svg)
 
 ## Errors típics
 

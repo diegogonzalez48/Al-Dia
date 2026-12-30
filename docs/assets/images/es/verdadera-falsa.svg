@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">¿De dónde ha salido ese aviso?</title>
+<desc id="d">Las actualizaciones de verdad llegan por Configuración, por la tienda o por el menú del programa. Las falsas llegan por una web, un mensaje o una llamada, y con prisa.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="390" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">¿De dónde ha salido ese aviso?</text>
+<rect x="28" y="62" width="364" height="252" rx="12" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.6"/>
+<circle cx="56" cy="88" r="13" fill="#2e7d32"/><path transform="translate(56 88)" d="M-6 0l4 5l8-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="78" y="94" font-size="17" fill="#2e7d32" text-anchor="start" font-weight="700">De verdad: la buscas tú</text>
+<rect x="42" y="114" width="336" height="54" rx="8" fill="#ffffff" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="56" y="136" font-size="15" fill="#17313a" text-anchor="start" font-weight="700">Configuración del aparato</text>
+<text x="56" y="156" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Windows Update, Actualización de software</text>
+<rect x="42" y="178" width="336" height="54" rx="8" fill="#ffffff" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="56" y="200" font-size="15" fill="#17313a" text-anchor="start" font-weight="700">La tienda oficial</text>
+<text x="56" y="220" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Google Play, App Store, Microsoft Store</text>
+<rect x="42" y="242" width="336" height="54" rx="8" fill="#ffffff" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="56" y="264" font-size="15" fill="#17313a" text-anchor="start" font-weight="700">El menú del propio programa</text>
+<text x="56" y="284" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Ayuda → Acerca de</text>
+<rect x="408" y="62" width="364" height="252" rx="12" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<circle cx="436" cy="88" r="13" fill="#b3261e"/><path transform="translate(436 88)" d="M-5-5l10 10m0-10l-10 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="458" y="94" font-size="17" fill="#b3261e" text-anchor="start" font-weight="700">Falsa: te busca ella a ti</text>
+<rect x="422" y="114" width="336" height="54" rx="8" fill="#ffffff" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="436" y="136" font-size="15" fill="#17313a" text-anchor="start" font-weight="700">Una web</text>
+<text x="436" y="156" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">«Tu navegador está desactualizado»</text>
+<rect x="422" y="178" width="336" height="54" rx="8" fill="#ffffff" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="436" y="200" font-size="15" fill="#17313a" text-anchor="start" font-weight="700">Un SMS, un correo o un chat</text>
+<text x="436" y="220" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">con un enlace, un .apk o un .exe</text>
+<rect x="422" y="242" width="336" height="54" rx="8" fill="#ffffff" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="436" y="264" font-size="15" fill="#17313a" text-anchor="start" font-weight="700">Una llamada de «Microsoft»</text>
+<text x="436" y="284" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">te pide instalar AnyDesk o TeamViewer</text>
+<rect x="28" y="328" width="744" height="40" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="352" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">¿Dudas? Cierra el aviso o cuelga, y busca tú la actualización desde Configuración. Si era de verdad, estará allí.</text>
+</svg>

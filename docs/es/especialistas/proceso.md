@@ -8,11 +8,7 @@
 
 ## El ciclo
 
-```text
- 1 inventario ─► 2 avisos ─► 3 priorizar ─► 4 probar ─► 5 desplegar por anillos ─► 6 verificar ─► 7 informar
-       ▲                                                                                     │
-       └──────────────────────────── 8 excepciones y mitigaciones ◄────────────────────────────┘
-```
+[![El ciclo de ocho pasos y los tres anillos de despliegue](../../assets/images/es/anillos.svg){ width="800" loading=lazy }](../../assets/images/es/anillos.svg)
 
 | Paso | Qué se hace | Herramientas |
 | --- | --- | --- |

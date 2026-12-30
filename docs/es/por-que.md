@@ -8,11 +8,7 @@
 
 ## La carrera que empieza con cada parche
 
-```text
- día 0          día 1–7                 semanas            meses / años
- parche ──► análisis del parche ──► ataque automatizado ──► equipos olvidados
- publicado   («¿qué han cambiado?»)  (escaneos masivos)     (siguen cayendo)
-```
+[![El parche, el análisis, el ataque automático y los equipos olvidados](../assets/images/es/carrera-parche.svg){ width="800" loading=lazy }](../assets/images/es/carrera-parche.svg)
 
 Algunos casos reales que se estudian en cualquier curso de seguridad:
 
@@ -21,6 +17,7 @@ Algunos casos reales que se estudian en cualquier curso de seguridad:
 | **WannaCry** (2017) | Un ransomware se propagó solo por la red usando un fallo de SMB de Windows. El parche (MS17-010) llevaba **dos meses publicado**. Paralizó hospitales y empresas. | El parche existía; faltaba aplicarlo. Y los equipos con Windows XP sin soporte eran los más expuestos. |
 | **Equifax** (2017) | Robaron datos de unos 147 millones de personas a través de un fallo de Apache Struts que tenía parche **desde hacía semanas**. | Las bibliotecas que van dentro de una aplicación también se actualizan. |
 | **Log4Shell** (2021) | Un fallo en una biblioteca de registro de Java (Log4j) presente en miles de productos. | Lo difícil fue **saber dónde estaba**: sin inventario no hay parche posible. |
+| **NemesIIS** (dic. 2026) | Microsoft corrigió este fallo de los servidores web IIS (CVE-2026-142748) el día 8. Al día siguiente ya circulaban exploits y en tres días se atacaba en masa. El día 10 hizo falta otro parche urgente, para un segundo fallo (CVE-2026-105519) que ya se explotaba. [SOCRadar](https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/) · [Outpost24](https://outpost24.com/blog/december-2026-patch-tuesday-iis-fixes/) | Un servidor expuesto a Internet no espera a la ventana del mes. Hay que comprobar que están **los dos** parches y reiniciar. |
 | **Falsas actualizaciones** (continuo) | Webs comprometidas muestran «Tu navegador está desactualizado, pulsa aquí» y descargan malware. | Las actualizaciones **nunca** llegan por un aviso dentro de una web ni por un correo. |
 | **Ataques de día cero a móviles** | Apple y Google publican varias veces al año parches urgentes de fallos que ya se estaban explotando (spyware). | En el móvil, la urgencia es real: actualiza en cuanto llegue. |
 

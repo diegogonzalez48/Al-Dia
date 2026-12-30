@@ -123,6 +123,8 @@ falta retención en Proxmox VE: la poda la hace el PBS.
 
 ## 6. La regla 3-2-1 con PBS
 
+[![Proxmox VE, PBS principal y PBS remoto con pull](../../assets/images/es/copia-321.svg){ width="800" loading=lazy }](../../assets/images/es/copia-321.svg)
+
 | Copia | Dónde | Cómo |
 | --- | --- | --- |
 | 1 | Disco de las VM (Proxmox VE) | Los datos en uso |
@@ -130,7 +132,8 @@ falta retención en Proxmox VE: la poda la hace el PBS.
 | 3, **fuera** | Otro PBS en otro edificio, o un **S3** | **Sync job** |
 
 - **Pull** (el PBS remoto va a buscar las copias): el PBS principal no tiene credenciales para borrar nada en
-  el remoto. Es la forma más segura.
+  el remoto. Es la forma más segura. No marques ***Remove vanished***: si alguien borra las copias del
+  principal, la siguiente sincronización también las quitaría del remoto.
 - **Push** (el principal envía): desde la 4.2, puede **cifrar mientras envía**, útil para un PBS de un
   proveedor del que no te fías.
 - **S3** como datastore (AWS, Wasabi, MinIO, Ceph RGW, el S3 de TrueNAS 27...): con caché local; en la 4.2,

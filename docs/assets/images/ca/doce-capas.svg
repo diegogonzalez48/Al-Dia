@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 538" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Dotze capes: quines s&#x27;actualitzen soles?</title>
+<desc id="d">S&#x27;actualitzen soles el nucli, el sistema base, els components, les botigues, els repositoris afegits i les aplicacions que s&#x27;autoactualitzen. Poques vegades, el firmware i les claus d&#x27;arrencada. Mai soles: gestors de tercers, gestors de llenguatge, programes solts i imatges.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="536" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Dotze capes: quines s&#x27;actualitzen soles?</text>
+<rect x="28" y="60" width="744" height="30" rx="5" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.2"/>
+<text x="56" y="80" font-size="14" fill="#b3261e" text-anchor="end" font-weight="700">12</text>
+<text x="70" y="80" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Imatges i plantilles</text>
+<text x="262" y="80" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Docker, Vagrant, ISO</text>
+<rect x="478" y="64" width="84" height="22" rx="5" fill="#b3261e" stroke="#b3261e" stroke-width="1.5"/>
+<text x="520" y="80" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">No</text>
+<text x="576" y="80" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">es reconstrueixen</text>
+<rect x="28" y="94" width="744" height="30" rx="5" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.2"/>
+<text x="56" y="114" font-size="14" fill="#b3261e" text-anchor="end" font-weight="700">11</text>
+<text x="70" y="114" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Solts</text>
+<text x="262" y="114" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">AppImage, /opt, C:\Tools</text>
+<rect x="478" y="98" width="84" height="22" rx="5" fill="#b3261e" stroke="#b3261e" stroke-width="1.5"/>
+<text x="520" y="114" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">No</text>
+<text x="576" y="114" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">a mà</text>
+<rect x="28" y="128" width="744" height="30" rx="5" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="56" y="148" font-size="14" fill="#2e7d32" text-anchor="end" font-weight="700">10</text>
+<text x="70" y="148" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">S&#x27;actualitzen elles</text>
+<text x="262" y="148" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Chrome, Zoom, Office</text>
+<rect x="478" y="132" width="84" height="22" rx="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="520" y="148" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">Sola</text>
+<text x="576" y="148" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">si tenen permisos</text>
+<rect x="28" y="162" width="744" height="30" rx="5" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.2"/>
+<text x="56" y="182" font-size="14" fill="#b3261e" text-anchor="end" font-weight="700">9</text>
+<text x="70" y="182" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Gestors de llenguatge</text>
+<text x="262" y="182" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">pip, npm, cargo</text>
+<rect x="478" y="166" width="84" height="22" rx="5" fill="#b3261e" stroke="#b3261e" stroke-width="1.5"/>
+<text x="520" y="182" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">No</text>
+<text x="576" y="182" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">a mà</text>
+<rect x="28" y="196" width="744" height="30" rx="5" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="56" y="216" font-size="14" fill="#2e7d32" text-anchor="end" font-weight="700">8</text>
+<text x="70" y="216" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Repositoris afegits</text>
+<text x="262" y="216" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">PPA, EPEL, Docker</text>
+<rect x="478" y="200" width="84" height="22" rx="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="520" y="216" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">Sola</text>
+<text x="576" y="216" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">amb apt o dnf</text>
+<rect x="28" y="230" width="744" height="30" rx="5" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.2"/>
+<text x="56" y="250" font-size="14" fill="#b3261e" text-anchor="end" font-weight="700">7</text>
+<text x="70" y="250" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Gestors de tercers</text>
+<text x="262" y="250" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">winget, Homebrew</text>
+<rect x="478" y="234" width="84" height="22" rx="5" fill="#b3261e" stroke="#b3261e" stroke-width="1.5"/>
+<text x="520" y="250" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">No</text>
+<text x="576" y="250" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">cal llançar-los</text>
+<rect x="28" y="264" width="744" height="30" rx="5" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="56" y="284" font-size="14" fill="#2e7d32" text-anchor="end" font-weight="700">6</text>
+<text x="70" y="284" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Botigues</text>
+<text x="262" y="284" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Play, App Store, Snap</text>
+<rect x="478" y="268" width="84" height="22" rx="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="520" y="284" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">Sola</text>
+<text x="576" y="284" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">cadascuna a banda</text>
+<rect x="28" y="298" width="744" height="30" rx="5" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="56" y="318" font-size="14" fill="#2e7d32" text-anchor="end" font-weight="700">5</text>
+<text x="70" y="318" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Components a banda</text>
+<text x="262" y="318" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Defender, WebView</text>
+<rect x="478" y="302" width="84" height="22" rx="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="520" y="318" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">Sola</text>
+<text x="576" y="318" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">pel seu canal</text>
+<rect x="28" y="332" width="744" height="30" rx="5" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="56" y="352" font-size="14" fill="#2e7d32" text-anchor="end" font-weight="700">4</text>
+<text x="70" y="352" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Sistema base</text>
+<text x="262" y="352" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Windows Update, apt</text>
+<rect x="478" y="336" width="84" height="22" rx="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="520" y="352" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">Sola</text>
+<text x="576" y="352" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">si està configurat</text>
+<rect x="28" y="366" width="744" height="30" rx="5" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="56" y="386" font-size="14" fill="#2e7d32" text-anchor="end" font-weight="700">3</text>
+<text x="70" y="386" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Nucli</text>
+<text x="262" y="386" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Linux, Windows, XNU</text>
+<rect x="478" y="370" width="84" height="22" rx="5" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="520" y="386" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">Sola</text>
+<text x="576" y="386" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">només en reiniciar</text>
+<rect x="28" y="400" width="744" height="30" rx="5" fill="#fff3cd" stroke="#8a6100" stroke-width="1.2"/>
+<text x="56" y="420" font-size="14" fill="#8a6100" text-anchor="end" font-weight="700">2</text>
+<text x="70" y="420" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Claus d&#x27;arrencada</text>
+<text x="262" y="420" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">Secure Boot 2023</text>
+<rect x="478" y="404" width="84" height="22" rx="5" fill="#8a6100" stroke="#8a6100" stroke-width="1.5"/>
+<text x="520" y="420" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">De vegades</text>
+<text x="576" y="420" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">si el fabricant ho permet</text>
+<rect x="28" y="434" width="744" height="30" rx="5" fill="#fff3cd" stroke="#8a6100" stroke-width="1.2"/>
+<text x="56" y="454" font-size="14" fill="#8a6100" text-anchor="end" font-weight="700">1</text>
+<text x="70" y="454" font-size="14" fill="#17313a" text-anchor="start" font-weight="700">Firmware</text>
+<text x="262" y="454" font-size="13" fill="#48606a" text-anchor="start" font-weight="400">BIOS/UEFI, SSD</text>
+<rect x="478" y="438" width="84" height="22" rx="5" fill="#8a6100" stroke="#8a6100" stroke-width="1.5"/>
+<text x="520" y="454" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700">De vegades</text>
+<text x="576" y="454" font-size="13" fill="#17313a" text-anchor="start" font-weight="400">poques vegades</text>
+<rect x="28" y="478" width="744" height="40" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="502" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">«Cerca actualitzacions» sol cobrir només les capes 3, 4 i 5. Les vermelles depenen que algú se&#x27;n recordi.</text>
+</svg>

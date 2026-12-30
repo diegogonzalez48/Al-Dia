@@ -16,15 +16,7 @@ de aplicaciones, los paquetes de Python, las extensiones del navegador, el route
 | 🟡 **2 · Usuario avanzado** | Quien ayuda a familia o compañeros, soporte técnico | Conocer todas las capas de cada plataforma y las órdenes para revisarlas | 4–6 h |
 | 🔴 **3 · Especialista** | Administradores de sistemas y ciberseguridad | Firmware y Secure Boot, capas ocultas, proceso de parcheo profesional, laboratorios y scripts | 8–12 h |
 
-```text
- 🟢 Por qué ─► Hábitos ─► Avisos ─► Ciclo de vida ─► Segunda mano
-                              │
- 🟡 Mapa de capas ─► Windows · Ubuntu · AlmaLinux · macOS · iPhone · Android · Samsung
-                              │
- 🟡 Virtualización ─► Hardware · Proxmox VE · Windows en Proxmox · PBS · TrueNAS
-                              │
- 🔴 Firmware ─► Capas ocultas ─► Proceso ─► Laboratorios 1–5
-```
+[![Los tres niveles del curso y las páginas de cada uno](../assets/images/es/mapa-curs.svg){ width="800" loading=lazy }](../assets/images/es/mapa-curs.svg)
 
 !!! tip "Cómo usar la web"
     - Cada página empieza con un recuadro **«En 1 minuto»** y acaba con una **autoevaluación**.

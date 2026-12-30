@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Secure Boot: qui signa a qui</title>
+<desc id="d">La clau PK del fabricant autoritza la KEK, i la KEK autoritza canvis a db i dbx. A db, tres certificats del 2023 rellevan els del 2011. dbx és la llista del que està prohibit.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker></defs>
+<rect x="1" y="1" width="798" height="478" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Secure Boot: qui signa a qui</text>
+<rect x="28" y="64" width="200" height="70" rx="9" fill="#f1f5f6" stroke="#48606a" stroke-width="1.6"/>
+<text x="128.0" y="94.5" font-size="17" fill="#48606a" text-anchor="middle" font-weight="700">PK</text>
+<text x="128.0" y="114.5" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">la del fabricant</text>
+<rect x="286" y="64" width="228" height="70" rx="9" fill="#f0e8f8" stroke="#6a3d9a" stroke-width="1.6"/>
+<text x="400.0" y="94.5" font-size="17" fill="#6a3d9a" text-anchor="middle" font-weight="700">KEK</text>
+<text x="400.0" y="114.5" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">pot canviar les llistes</text>
+<polyline points="228,99 282,99" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<polyline points="514,99 568,99" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<polyline points="400,134 400,162" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="572" y="64" width="200" height="70" rx="9" fill="#fbe9e7" stroke="#b3261e" stroke-width="1.6"/>
+<text x="672.0" y="94.5" font-size="17" fill="#b3261e" text-anchor="middle" font-weight="700">dbx</text>
+<text x="672.0" y="114.5" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">el que està prohibit</text>
+<rect x="28" y="166" width="744" height="224" rx="12" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="192" font-size="17" fill="#2e7d32" text-anchor="start" font-weight="700">db</text>
+<text x="74" y="192" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">· el que pot arrencar</text>
+<text x="200" y="216" font-size="14" fill="#48606a" text-anchor="middle" font-weight="700">2011</text>
+<text x="474" y="216" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="700">2023</text>
+<text x="690" y="216" font-size="14" fill="#48606a" text-anchor="middle" font-weight="700">Per a què</text>
+<rect x="66" y="226" width="268" height="40" rx="7" fill="#f1f5f6" stroke="#48606a" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="200" y="251" font-size="14" fill="#48606a" text-anchor="middle" font-weight="400">Windows Production PCA</text>
+<polyline points="338,246 352,246" fill="none" stroke="#17313a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="356" y="226" width="236" height="40" rx="7" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="474" y="251" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="700">Windows UEFI CA</text>
+<text x="690" y="251" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">Windows</text>
+<rect x="66" y="278" width="268" height="40" rx="7" fill="#f1f5f6" stroke="#48606a" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="200" y="303" font-size="14" fill="#48606a" text-anchor="middle" font-weight="400">Microsoft UEFI CA</text>
+<polyline points="338,298 352,298" fill="none" stroke="#17313a" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="356" y="278" width="236" height="40" rx="7" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="474" y="303" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="700">Microsoft UEFI CA</text>
+<text x="690" y="303" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">shim de Linux</text>
+<text x="200" y="355" font-size="14" fill="#48606a" text-anchor="middle" font-weight="400">(nou)</text>
+<rect x="356" y="330" width="236" height="40" rx="7" fill="#ffffff" stroke="#2e7d32" stroke-width="1.8"/>
+<text x="474" y="355" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="700">Microsoft Option ROM CA</text>
+<text x="690" y="355" font-size="14" fill="#17313a" text-anchor="middle" font-weight="400">targetes</text>
+<rect x="28" y="402" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="426" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Els del 2011 han caducat: l&#x27;equip arrenca igual, però sense els del 2023 no rep correccions de l&#x27;arrencada.</text>
+<text x="44" y="448" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Ordre: primer les claus de la UEFI; després, el shim o el gestor d&#x27;arrencada.</text>
+</svg>

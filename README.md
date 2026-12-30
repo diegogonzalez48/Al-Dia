@@ -57,6 +57,12 @@ pip install --require-hashes -r requirements.txt
 zensical serve          # http://127.0.0.1:8000
 ```
 
+## Dibujos
+
+Están en `docs/assets/images/es` y `docs/assets/images/ca`, y se generan con
+`python3 eines/dibuixos/genera.py` (solo biblioteca estándar): cada texto se escribe una vez en cada
+idioma. No se retocan a mano. La web no carga ningún script ni CDN.
+
 ## Mantenimiento
 
 | Componente | Versión fijada | Fin de soporte |
@@ -70,7 +76,7 @@ Dependabot propone las actualizaciones de Zensical, de la herramienta de auditor
 `auditoria.yml` pasa `pip-audit` y revisa los enlaces (lychee).
 
 **Contenido que caduca** (revisar cada septiembre y en cada Patch Tuesday importante): la página
-*Ciclo de vida* (`docs/es/ciclo-de-vida.md` y `docs/ca/cicle-de-vida.md`) y las tablas de fechas de los
-scripts (`inventario-actualizaciones.sh` e `Inventario-Actualizaciones.ps1`).
+*Ciclo de vida* (`docs/es/ciclo-de-vida.md` y `docs/ca/cicle-de-vida.md`), las tablas de fechas de los
+scripts (`inventario-actualizaciones.sh` e `Inventario-Actualizaciones.ps1`) y la lista `SUPORT` de `eines/dibuixos/genera.py`.
 
 Contenido: CC BY-SA 4.0 · Scripts: MIT.

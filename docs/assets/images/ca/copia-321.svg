@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 376" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">3-2-1: que un intrús no pugui esborrar-ho tot</title>
+<desc id="d">Proxmox VE envia còpies al PBS principal amb un usuari que no pot esborrar. El PBS d&#x27;un altre edifici va a buscar-les: la connexió surt d&#x27;ell.</desc>
+<defs><marker id="f0b57a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b57a4"/></marker><marker id="f2e7d32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2e7d32"/></marker></defs>
+<rect x="1" y="1" width="798" height="374" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">3-2-1: que un intrús no pugui esborrar-ho tot</text>
+<rect x="28" y="62" width="476" height="216" rx="12" fill="#f1f5f6" stroke="#48606a" stroke-width="1.5"/>
+<text x="44" y="86" font-size="14" fill="#48606a" text-anchor="start" font-weight="700">Al centre</text>
+<rect x="562" y="62" width="210" height="216" rx="12" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="578" y="86" font-size="14" fill="#2e7d32" text-anchor="start" font-weight="700">En un altre edifici</text>
+<rect x="82" y="144" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="118" cy="150.5" r="2.4" fill="#fff"/><rect x="88" y="149.2" width="16" height="2.6" fill="#fff"/>
+<rect x="82" y="159" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="118" cy="165.5" r="2.4" fill="#fff"/><rect x="88" y="164.2" width="16" height="2.6" fill="#fff"/>
+<rect x="82" y="174" width="44" height="13" rx="2.5" fill="#0b57a4"/><circle cx="118" cy="180.5" r="2.4" fill="#fff"/><rect x="88" y="179.2" width="16" height="2.6" fill="#fff"/>
+<circle cx="64" cy="140" r="13" fill="#0b57a4"/>
+<text x="64" y="145" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<text x="104" y="218" font-size="16" fill="#0b57a4" text-anchor="middle" font-weight="700">Proxmox VE</text>
+<text x="104" y="238" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">les dades en ús</text>
+<rect x="394" y="144" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="430" cy="150.5" r="2.4" fill="#fff"/><rect x="400" y="149.2" width="16" height="2.6" fill="#fff"/>
+<rect x="394" y="159" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="430" cy="165.5" r="2.4" fill="#fff"/><rect x="400" y="164.2" width="16" height="2.6" fill="#fff"/>
+<rect x="394" y="174" width="44" height="13" rx="2.5" fill="#00695c"/><circle cx="430" cy="180.5" r="2.4" fill="#fff"/><rect x="400" y="179.2" width="16" height="2.6" fill="#fff"/>
+<circle cx="376" cy="140" r="13" fill="#00695c"/>
+<text x="376" y="145" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="416" y="218" font-size="16" fill="#00695c" text-anchor="middle" font-weight="700">pbs01</text>
+<text x="416" y="238" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">còpia cada nit</text>
+<rect x="645" y="144" width="44" height="13" rx="2.5" fill="#2e7d32"/><circle cx="681" cy="150.5" r="2.4" fill="#fff"/><rect x="651" y="149.2" width="16" height="2.6" fill="#fff"/>
+<rect x="645" y="159" width="44" height="13" rx="2.5" fill="#2e7d32"/><circle cx="681" cy="165.5" r="2.4" fill="#fff"/><rect x="651" y="164.2" width="16" height="2.6" fill="#fff"/>
+<rect x="645" y="174" width="44" height="13" rx="2.5" fill="#2e7d32"/><circle cx="681" cy="180.5" r="2.4" fill="#fff"/><rect x="651" y="179.2" width="16" height="2.6" fill="#fff"/>
+<circle cx="627" cy="140" r="13" fill="#2e7d32"/>
+<text x="627" y="145" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="667" y="218" font-size="16" fill="#2e7d32" text-anchor="middle" font-weight="700">PBS remot</text>
+<text x="667" y="238" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">còpia de la còpia</text>
+<polyline points="136,160 384,160" fill="none" stroke="#0b57a4" stroke-width="3" stroke-linejoin="round" marker-end="url(#f0b57a4)"/>
+<text x="258" y="148" font-size="14" fill="#0b57a4" text-anchor="middle" font-weight="600">envia còpies xifrades</text>
+<text x="258" y="182" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400" font-family="Consolas, 'DejaVu Sans Mono', Menlo, monospace">DatastoreBackup:</text>
+<text x="258" y="200" font-size="13" fill="#48606a" text-anchor="middle" font-weight="400">no pot podar ni esborrar</text>
+<polyline points="634,160 450,160" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linejoin="round" marker-end="url(#f2e7d32)"/>
+<rect x="509.0" y="122.1" width="48" height="23.8" rx="6" fill="#ffffff" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="533" y="138.9" font-size="14" fill="#2e7d32" text-anchor="middle" font-weight="600">pull</text>
+<rect x="28" y="294" width="744" height="62" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="318" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Amb «pull», la connexió surt del PBS remot. Si algú pren el control de Proxmox o de pbs01,</text>
+<text x="44" y="340" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">no hi troba cap clau per esborrar la tercera còpia. I desa la clau de xifratge fora de tots tres.</text>
+</svg>
