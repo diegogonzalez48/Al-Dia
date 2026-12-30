@@ -57,7 +57,7 @@
 Porta un **USB amb Ubuntu 26.04 LTS** en mode «Prova»: funciona sense tocar el disc del venedor. Baixa'l
 d'[ubuntu.com](https://ubuntu.com/download/desktop) i **comprova l'empremta SHA-256**. Demana permís abans d'arrencar-lo.
 
-Les pestanyes de disc i de calor instal·len eines d'Ubuntu: des de l'USB queden a la memòria i
+Les pestanyes de disc, calor i RAM instal·len eines d'Ubuntu: des de l'USB queden a la memòria i
 desapareixen en apagar. La prova de calor posa el processador al màxim: fes-la amb el carregador endollat.
 
 === "Linux: resum"
@@ -66,10 +66,12 @@ desapareixen en apagar. La prova de calor posa el processador al màxim: fes-la 
     ```bash
     echo "Model:   $(cat /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_version /sys/class/dmi/id/product_name 2>/dev/null | xargs)"
     echo "BIOS:    $(cat /sys/class/dmi/id/bios_version /sys/class/dmi/id/bios_date 2>/dev/null | xargs)"
-    lscpu | grep -E 'Model name|^CPU\(s\)'
+    lscpu | grep -E 'Model name|^CPU\(s\):'
     free -h | grep Mem
     sudo dmidecode -t memory | grep -E '^[[:space:]]+(Size|Locator|Type|Speed|Maximum Capacity|Number Of Devices):'
     ```
+
+    Si apareixen dos mòduls, no queda cap ranura lliure: per ampliar cal **canviar-ne** un, no afegir-lo.
 
     **Bateria** (capacitat actual respecte a la de fàbrica):
 
@@ -90,21 +92,39 @@ desapareixen en apagar. La prova de calor posa el processador al màxim: fes-la 
       sudo smartctl -a "$d" | grep -E 'Model|SMART overall|Critical Warning|Available Spare:|Percentage Used|Data Units Written|Power.On.Hours|Media and Data|Reallocated_Sector|Pending_Sector'
     done
     ```
+
+    En instal·lar, l'avís `drivedb.h ... (NOT VERIFIED)` és normal: el paquet ve signat per Ubuntu. En un equip
+    propi queda un servei que vigila el disc; es treu amb `sudo apt remove smartmontools`.
 === "Linux: firmware"
     ```bash
     mokutil --sb-state
     mokutil --kek | grep -c 'KEK 2K CA 2023'                # 1 o més = bé; 0 = falta
     mokutil --db  | grep -c 'Microsoft UEFI CA 2023'        # 1 o més = bé; 0 = falta
-    cat /sys/class/mei/mei0/fw_ver 2>/dev/null              # Intel ME (només Intel)
-    fwupdmgr refresh; fwupdmgr get-updates                  # refresh només baixa el catàleg; get-updates només mira
+    cat /sys/class/mei/mei0/fw_ver 2>/dev/null              # Intel ME (només Intel): compta la 1a línia
+    fwupdmgr refresh
+    fwupdmgr get-updates --no-unreported-check              # només mira; no pregunta per enviar informes
     ```
 === "Linux: calor i errors"
     ```bash
     journalctl -k -b -p err --no-pager | tail -20             # errors de maquinari de l'arrencada actual
     sudo apt install -y stress-ng lm-sensors
     stress-ng --cpu 0 --timeout 300s &                       # 5 minuts al màxim; s'atura sol
-    watch -n 2 sensors                                       # sortir amb Ctrl+C
+    watch -n 2 "grep MHz /proc/cpuinfo | sort -k4 -n | tail -1; sensors"   # sortir amb Ctrl+C
     ```
+
+    És normal que pugi a 85–95 °C els primers segons i baixi després: **mira la dada a partir del minut 2**. Si està
+    fred però la velocitat (MHz) és molt baixa, no està ben refrigerat: està **frenat** (mode d'energia o carregador fluix).
+=== "Linux: xifratge i RAM"
+    ```bash
+    lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS               # surt crypto_LUKS? = xifrat
+    cat /sys/class/tpm/tpm0/tpm_version_major                # 2 = TPM 2.0
+    systemctl --failed --no-pager                            # 0 = cap servei ha fallat
+    sudo apt install -y stress-ng
+    stress-ng --vm 2 --vm-bytes 60% --verify --timeout 300s --metrics-brief   # escriu i rellegeix la RAM 5 minuts
+    ```
+
+    La RAM està bé si acaba amb `successful run completed` i cap `fail`. Tanca abans els teus programes. És una prova
+    ràpida: si l'equip es penja de tant en tant, passa **Memtest86+** una nit. El xifratge importa quan el portàtil ja és teu.
 === "Windows (administrador)"
     ```powershell
     # Consola de PowerShell com a ADMINISTRADOR. Només crea un informe de bateria a la carpeta temporal
@@ -143,7 +163,7 @@ Els límits de bateria, disc i temperatura són **orientatius**, per negociar o 
 | **SSD**, `Percentage Used` / `Wear` | Fins al 30 % | 30–80 % | Més del 80 % |
 | **SSD**, errors (`Media and Data`, sectors reassignats o pendents) | 0 | — | Qualsevol altre valor |
 | **SSD**, `SMART overall` / `Critical Warning` | `PASSED` / `0x00` | — | `FAILED` o un altre valor |
-| **Temperatura** a plena càrrega | Menys de 90 °C | 90–100 °C (neteja i pasta tèrmica) | S'apaga sol |
+| **Temperatura** a plena càrrega, passats 2 minuts | Menys de 90 °C | 90–100 °C (neteja i pasta tèrmica) | S'apaga sol |
 | **BIOS** | Última del fabricant, de fa menys d'un any | N'hi ha una de nova sense instal·lar | El fabricant ja no en publica |
 | **Secure Boot** | Activat, amb els certificats del 2023 | Desactivat (s'activa) | No es pot canviar: BIOS bloquejada |
 | **Empresa** (`AzureAdJoined`, `DomainJoined`, MDM) | `NO` / `No` | — | `YES` / `Yes` sense explicació |

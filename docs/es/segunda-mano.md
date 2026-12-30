@@ -57,7 +57,7 @@
 Lleva un **USB con Ubuntu 26.04 LTS** en modo «Probar»: funciona sin tocar el disco del vendedor. Descárgalo de
 [ubuntu.com](https://ubuntu.com/download/desktop) y **comprueba la huella SHA-256**. Pide permiso antes de arrancarlo.
 
-Las pestañas de disco y de calor instalan herramientas de Ubuntu: desde el USB quedan en la memoria y
+Las pestañas de disco, calor y RAM instalan herramientas de Ubuntu: desde el USB quedan en la memoria y
 desaparecen al apagar. La prueba de calor pone el procesador al máximo: hazla con el cargador enchufado.
 
 === "Linux: resumen"
@@ -66,10 +66,12 @@ desaparecen al apagar. La prueba de calor pone el procesador al máximo: hazla c
     ```bash
     echo "Modelo:  $(cat /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_version /sys/class/dmi/id/product_name 2>/dev/null | xargs)"
     echo "BIOS:    $(cat /sys/class/dmi/id/bios_version /sys/class/dmi/id/bios_date 2>/dev/null | xargs)"
-    lscpu | grep -E 'Model name|^CPU\(s\)'
+    lscpu | grep -E 'Model name|^CPU\(s\):'
     free -h | grep Mem
     sudo dmidecode -t memory | grep -E '^[[:space:]]+(Size|Locator|Type|Speed|Maximum Capacity|Number Of Devices):'
     ```
+
+    Si aparecen dos módulos, no queda ranura libre: para ampliar hay que **cambiar** uno, no añadirlo.
 
     **Batería** (capacidad actual frente a la de fábrica):
 
@@ -90,21 +92,39 @@ desaparecen al apagar. La prueba de calor pone el procesador al máximo: hazla c
       sudo smartctl -a "$d" | grep -E 'Model|SMART overall|Critical Warning|Available Spare:|Percentage Used|Data Units Written|Power.On.Hours|Media and Data|Reallocated_Sector|Pending_Sector'
     done
     ```
+
+    Al instalar, el aviso `drivedb.h ... (NOT VERIFIED)` es normal: el paquete viene firmado por Ubuntu. En un equipo
+    propio queda un servicio que vigila el disco; se quita con `sudo apt remove smartmontools`.
 === "Linux: firmware"
     ```bash
     mokutil --sb-state
     mokutil --kek | grep -c 'KEK 2K CA 2023'                # 1 o más = bien; 0 = falta
     mokutil --db  | grep -c 'Microsoft UEFI CA 2023'        # 1 o más = bien; 0 = falta
-    cat /sys/class/mei/mei0/fw_ver 2>/dev/null              # Intel ME (solo Intel)
-    fwupdmgr refresh; fwupdmgr get-updates                  # refresh solo baja el catálogo; get-updates solo mira
+    cat /sys/class/mei/mei0/fw_ver 2>/dev/null              # Intel ME (solo Intel): cuenta la 1.ª línea
+    fwupdmgr refresh
+    fwupdmgr get-updates --no-unreported-check              # solo mira; no pregunta por enviar informes
     ```
 === "Linux: calor y errores"
     ```bash
     journalctl -k -b -p err --no-pager | tail -20             # errores de hardware del arranque actual
     sudo apt install -y stress-ng lm-sensors
     stress-ng --cpu 0 --timeout 300s &                       # 5 minutos al máximo; se para solo
-    watch -n 2 sensors                                       # salir con Ctrl+C
+    watch -n 2 "grep MHz /proc/cpuinfo | sort -k4 -n | tail -1; sensors"   # salir con Ctrl+C
     ```
+
+    Es normal que suba a 85–95 °C los primeros segundos y baje después: **mira el dato a partir del minuto 2**. Si está
+    frío pero la velocidad (MHz) es muy baja, no está bien refrigerado: está **frenado** (modo de energía o cargador flojo).
+=== "Linux: cifrado y RAM"
+    ```bash
+    lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS               # ¿sale crypto_LUKS? = cifrado
+    cat /sys/class/tpm/tpm0/tpm_version_major                # 2 = TPM 2.0
+    systemctl --failed --no-pager                            # 0 = ningún servicio ha fallado
+    sudo apt install -y stress-ng
+    stress-ng --vm 2 --vm-bytes 60% --verify --timeout 300s --metrics-brief   # escribe y relee la RAM 5 minutos
+    ```
+
+    La RAM está bien si termina con `successful run completed` y ningún `fail`. Cierra antes tus programas. Es una prueba
+    rápida: si el equipo se cuelga a veces, pasa **Memtest86+** una noche. El cifrado importa cuando el portátil ya es tuyo.
 === "Windows (administrador)"
     ```powershell
     # Consola de PowerShell como ADMINISTRADOR. Solo crea un informe de batería en la carpeta temporal
@@ -143,7 +163,7 @@ Los límites de batería, disco y temperatura son **orientativos**, para negocia
 | **SSD**, `Percentage Used` / `Wear` | Hasta 30 % | 30–80 % | Más del 80 % |
 | **SSD**, errores (`Media and Data`, sectores reasignados o pendientes) | 0 | — | Cualquier otro valor |
 | **SSD**, `SMART overall` / `Critical Warning` | `PASSED` / `0x00` | — | `FAILED` u otro valor |
-| **Temperatura** a plena carga | Menos de 90 °C | 90–100 °C (limpieza y pasta térmica) | Se apaga solo |
+| **Temperatura** a plena carga, tras 2 minutos | Menos de 90 °C | 90–100 °C (limpieza y pasta térmica) | Se apaga solo |
 | **BIOS** | Última del fabricante, de hace menos de un año | Hay una nueva sin instalar | El fabricante ya no publica |
 | **Secure Boot** | Activado, con los certificados de 2023 | Desactivado (se activa) | No se puede cambiar: BIOS bloqueada |
 | **Empresa** (`AzureAdJoined`, `DomainJoined`, MDM) | `NO` / `No` | — | `YES` / `Yes` sin explicación |
