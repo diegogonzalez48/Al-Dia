@@ -8,11 +8,7 @@
 
 ## La cursa que comença amb cada pedaç
 
-```text
- dia 0          dia 1–7                 setmanes           mesos / anys
- pedaç ───► anàlisi del pedaç ───► atac automatitzat ───► equips oblidats
- publicat   («què han canviat?»)   (escanejos massius)    (continuen caient)
-```
+[![El pedaç, l'anàlisi, l'atac automàtic i els equips oblidats](../assets/images/ca/carrera-parche.svg){ width="800" loading=lazy }](../assets/images/ca/carrera-parche.svg)
 
 Alguns casos reals que s'estudien a qualsevol curs de seguretat:
 
@@ -21,6 +17,7 @@ Alguns casos reals que s'estudien a qualsevol curs de seguretat:
 | **WannaCry** (2017) | Un ransomware es va propagar sol per la xarxa amb un error de l'SMB de Windows. El pedaç (MS17-010) feia **dos mesos que s'havia publicat**. Va paralitzar hospitals i empreses. | El pedaç existia; faltava aplicar-lo. I els equips amb Windows XP sense suport eren els més exposats. |
 | **Equifax** (2017) | Van robar dades d'uns 147 milions de persones per un error d'Apache Struts que tenia pedaç **des de feia setmanes**. | Les biblioteques que van dins d'una aplicació també s'actualitzen. |
 | **Log4Shell** (2021) | Un error en una biblioteca de registre de Java (Log4j) present en milers de productes. | El difícil va ser **saber on era**: sense inventari no hi ha manera d'actualitzar. |
+| **NemesIIS** (des. 2026) | Microsoft va corregir aquest error dels servidors web IIS (CVE-2026-142748) el dia 8. L'endemà ja circulaven exploits i en tres dies s'atacava en massa. El dia 10 va caler un altre pedaç urgent, per a un segon error (CVE-2026-105519) que ja s'explotava. [SOCRadar](https://socradar.io/blog/cve-2026-105519-iis-zero-day-out-of-band-update/) · [Outpost24](https://outpost24.com/blog/december-2026-patch-tuesday-iis-fixes/) | Un servidor exposat a Internet no espera la finestra del mes. Cal comprovar que hi ha **tots dos** pedaços i reiniciar. |
 | **Actualitzacions falses** (continu) | Webs compromeses mostren «El teu navegador està desactualitzat, prem aquí» i descarreguen programari maliciós. | Les actualitzacions **mai** arriben per un avís dins d'un web ni per un correu. |
 | **Atacs de dia zero a mòbils** | Apple i Google publiquen diverses vegades l'any pedaços urgents d'errors que ja s'estaven explotant (programari espia). | Al mòbil, la urgència és real: actualitza tan bon punt arribi. |
 

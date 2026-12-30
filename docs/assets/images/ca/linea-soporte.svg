@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Fins quan arriba cadascun?</title>
+<desc id="d">Anys de fi de suport: Windows Server 2016, 2027; Windows 11 25H2 (Home/Pro), 2027; Windows 10 + ESU, 2027; Windows 11 26H2 (Home/Pro), 2028; Windows Server 2022, 2031; Windows Server 2025, 2034; Debian 13, 2030; Ubuntu 24.04 LTS, 2034; Ubuntu 26.04 LTS, 2036; AlmaLinux 9, 2032; AlmaLinux 10, 2035.</desc>
+<defs></defs>
+<rect x="1" y="1" width="798" height="468" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Fins quan arriba cadascun?</text>
+<polyline points="232,78 232,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="259" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2027</text>
+<polyline points="286,78 286,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="313" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2028</text>
+<polyline points="340,78 340,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="367" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2029</text>
+<polyline points="394,78 394,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="421" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2030</text>
+<polyline points="448,78 448,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="475" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2031</text>
+<polyline points="502,78 502,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="529" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2032</text>
+<polyline points="556,78 556,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="583" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2033</text>
+<polyline points="610,78 610,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="637" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2034</text>
+<polyline points="664,78 664,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="691" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2035</text>
+<polyline points="718,78 718,402" fill="none" stroke="#c3d0d4" stroke-width="1" stroke-linejoin="round"/>
+<text x="745" y="74" font-size="13" fill="#48606a" text-anchor="middle" font-weight="600">2036</text>
+<text x="222" y="102.0" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Windows Server 2016</text>
+<rect x="232" y="86.0" width="1.6199999999985266" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<text x="222" y="130.5" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Windows 11 25H2 (Home/Pro)</text>
+<rect x="232" y="114.5" width="42.11999999999853" height="21" rx="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="222" y="159.0" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Windows 10 + ESU</text>
+<rect x="232" y="143.0" width="42.11999999999853" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<text x="222" y="187.5" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Windows 11 26H2 (Home/Pro)</text>
+<rect x="232" y="171.5" width="96.11999999999853" height="21" rx="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="222" y="216.0" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Windows Server 2022</text>
+<rect x="232" y="200.0" width="258.1199999999985" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<text x="222" y="244.5" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Windows Server 2025</text>
+<rect x="232" y="228.5" width="424.9799999999941" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<rect x="232" y="228.5" width="154.9799999999941" height="21" rx="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="222" y="273.0" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Debian 13</text>
+<rect x="232" y="257.0" width="189.0" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<rect x="232" y="257.0" width="86.39999999999509" height="21" rx="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="222" y="301.5" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Ubuntu 24.04 LTS</text>
+<rect x="232" y="285.5" width="394.19999999999754" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<rect x="232" y="285.5" width="129.6000000000049" height="21" rx="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="222" y="330.0" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">Ubuntu 26.04 LTS</text>
+<rect x="232" y="314.0" width="502.19999999999754" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<rect x="232" y="314.0" width="237.6000000000049" height="21" rx="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="222" y="358.5" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">AlmaLinux 9</text>
+<rect x="232" y="342.5" width="291.6000000000049" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<rect x="232" y="342.5" width="21.60000000000491" height="21" rx="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="222" y="387.0" font-size="13.5" fill="#17313a" text-anchor="end" font-weight="600">AlmaLinux 10</text>
+<rect x="232" y="371.0" width="453.6000000000049" height="21" rx="4" fill="#fdeedd" stroke="#a34700" stroke-width="1.3"/>
+<rect x="232" y="371.0" width="183.6000000000049" height="21" rx="4" fill="#2e7d32" stroke="#2e7d32" stroke-width="1.5"/>
+<rect x="28" y="415" width="16" height="14" rx="3" fill="#2e7d32"/><rect x="236" y="415" width="16" height="14" rx="3" fill="#fdeedd" stroke="#a34700"/>
+<text x="52" y="427" font-size="14" fill="#17313a" text-anchor="start" font-weight="600">Suport normal</text>
+<text x="260" y="427" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Només pedaços de seguretat; de vegades, de pagament o amb condicions</text>
+<text x="28" y="453" font-size="14" fill="#48606a" text-anchor="start" font-weight="400">On acaba la barra, cada error nou queda obert per sempre. Dates exactes, a les taules.</text>
+</svg>

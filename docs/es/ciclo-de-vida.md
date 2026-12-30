@@ -14,6 +14,8 @@
 
 ## 🟢 Con soporte
 
+[![Año de fin de soporte de los sistemas principales](../assets/images/es/linea-soporte.svg){ width="800" loading=lazy }](../assets/images/es/linea-soporte.svg)
+
 | Sistema | Fin del soporte | Notas |
 | --- | --- | --- |
 | Windows 11 **26H2** | ~oct. 2028 (Home/Pro) · ~oct. 2029 (Enterprise/Education) | Versión actual desde el 29/9/2026, llega como paquete de habilitación desde 24H2/25H2 |
@@ -40,7 +42,6 @@
 
 | Sistema | Muere | Qué hacer |
 | --- | --- | --- |
-| **PHP 8.2** | 31/12/2026 | Pasar a 8.4 o 8.5 |
 | **Windows Server 2016** | 12/1/2027 | Migrar a 2025 (ya se puede desde Windows Update en 2019/2022) |
 | **Windows 10 Enterprise LTSC 2021** | 12/1/2027 | LTSC 2024 |
 | **Galaxy S22** y **S21 FE** | ~feb. 2027 (ya en actualizaciones trimestrales) | Planificar el cambio |
@@ -80,7 +81,7 @@
 | Galaxy S21 / S21+ / S21 Ultra | feb. 2026 | Último parche: enero de 2026 |
 | Python 3.9 · 3.10 | oct. 2025 · oct. 2026 | |
 | Node.js 18 · 20 | abr. 2025 · 30/4/2026 | |
-| PHP 8.1 | 31/12/2025 | |
+| PHP 8.1 · **8.2** | 31/12/2025 · **31/12/2026** | Pasar a 8.4 o 8.5 |
 | **.NET 8** (LTS) · **.NET 9** | **10/11/2026** | Windows Update instala aún el último parche (8.0.34); pasar a **.NET 10 LTS** (hasta nov. 2028) |
 | Visual C++ 2005 · 2008 · 2010 Redistributable | 2016 · 2018 · 2020 | Los dejan instalados programas antiguos; si nada los usa, desinstálalos |
 

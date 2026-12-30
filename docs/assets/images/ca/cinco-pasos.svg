@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 238" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Instal·lar és només un pas de cinc</title>
+<desc id="d">Inventari, canal, actualitzar, reiniciar i verificar. Si falla la verificació, es torna enrere.</desc>
+<defs><marker id="f17313a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17313a"/></marker><marker id="fb3261e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3261e"/></marker></defs>
+<rect x="1" y="1" width="798" height="236" rx="14" fill="#ffffff" stroke="#c3d0d4"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#00695c">Instal·lar és només un pas de cinc</text>
+<rect x="28" y="64" width="132" height="62" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="94.0" y="90.5" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">Inventari</text>
+<text x="94.0" y="110.5" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">què hi ha?</text>
+<polyline points="162,95 179,95" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="181" y="64" width="132" height="62" rx="9" fill="#e0f2f0" stroke="#00695c" stroke-width="1.6"/>
+<text x="247.0" y="90.5" font-size="15" fill="#00695c" text-anchor="middle" font-weight="700">Canal</text>
+<text x="247.0" y="110.5" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">per on?</text>
+<polyline points="315,95 332,95" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="334" y="64" width="132" height="62" rx="9" fill="#e3eefa" stroke="#0b57a4" stroke-width="1.6"/>
+<text x="400.0" y="90.5" font-size="15" fill="#0b57a4" text-anchor="middle" font-weight="700">Actualitzar</text>
+<text x="400.0" y="110.5" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">amb còpia feta</text>
+<polyline points="468,95 485,95" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="487" y="64" width="132" height="62" rx="9" fill="#fdeedd" stroke="#a34700" stroke-width="1.6"/>
+<text x="553.0" y="90.5" font-size="15" fill="#a34700" text-anchor="middle" font-weight="700">Reiniciar</text>
+<text x="553.0" y="110.5" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">o no protegeix</text>
+<polyline points="621,95 638,95" fill="none" stroke="#17313a" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#f17313a)"/>
+<rect x="640" y="64" width="132" height="62" rx="9" fill="#e3f3e4" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="706.0" y="90.5" font-size="15" fill="#2e7d32" text-anchor="middle" font-weight="700">Verificar</text>
+<text x="706.0" y="110.5" font-size="13" fill="#17313a" text-anchor="middle" font-weight="400">ha funcionat?</text>
+<polyline points="706,130 706,154 400,154 400,134" fill="none" stroke="#b3261e" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#fb3261e)"/>
+<text x="553" y="174" font-size="14" fill="#b3261e" text-anchor="middle" font-weight="600">si falla, tornar enrere</text>
+<rect x="28" y="186" width="744" height="40" rx="8" fill="#f1f5f6" stroke="#c3d0d4" stroke-width="1.5"/>
+<text x="44" y="210" font-size="14" fill="#17313a" text-anchor="start" font-weight="400">Els dos passos que més s&#x27;obliden són el primer (ningú sap que existeix) i el quart (instal·lat, sense reiniciar).</text>
+</svg>

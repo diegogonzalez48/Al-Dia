@@ -7,6 +7,8 @@
 
 ## Las doce capas
 
+[![Las doce capas, con las que se actualizan solas y las que no](../assets/images/es/doce-capas.svg){ width="800" loading=lazy }](../assets/images/es/doce-capas.svg)
+
 | # | Capa | Ejemplos | ¿Se actualiza sola? |
 | --- | --- | --- | --- |
 | 1 | **Firmware** | BIOS/UEFI, microcódigo de la CPU, SSD, Thunderbolt, BMC/IPMI, módem del móvil | Rara vez. `fwupd`, Windows Update (algunos fabricantes) o la herramienta del fabricante |
@@ -31,9 +33,7 @@ relojes, auriculares... cada uno con su firmware.
 2. **¿Por dónde se actualiza?** (canal) — y si no tiene canal, ¿lo sustituyo por algo que sí lo tenga?
 3. **¿Cómo sé que ha funcionado?** (verificación) — versión, reinicio, registro.
 
-```text
- inventario ──► canal ──► actualizar ──► reiniciar ──► verificar ──► (volver atrás si falla)
-```
+[![Inventario, canal, actualizar, reiniciar y verificar](../assets/images/es/cinco-pasos.svg){ width="800" loading=lazy }](../assets/images/es/cinco-pasos.svg)
 
 ## Errores típicos
 

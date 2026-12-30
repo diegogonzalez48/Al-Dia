@@ -22,12 +22,7 @@
 
 ## Secure Boot: els certificats del 2023
 
-```text
- PK (fabricant) ─► KEK (Microsoft KEK CA 2011 → KEK 2K CA 2023) ─► db / dbx
-                                                                    ├─ Windows Production PCA 2011 → Windows UEFI CA 2023   (arrencada de Windows)
-                                                                    ├─ Microsoft UEFI CA 2011 → Microsoft UEFI CA 2023        (shim de Linux, tercers)
-                                                                    └─ (nou) Microsoft Option ROM UEFI CA 2023              (ROM de targetes)
-```
+[![PK, KEK, db i dbx, amb els certificats del 2011 i del 2023](../../assets/images/ca/secure-boot.svg){ width="800" loading=lazy }](../../assets/images/ca/secure-boot.svg)
 
 - La caducitat **no impedeix arrencar**: la UEFI no comprova dates. El que es perd és la capacitat de
   rebre **noves correccions de l'arrencada** (gestor d'arrencada, revocacions a `dbx`, com les de BlackLotus).

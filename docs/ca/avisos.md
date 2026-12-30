@@ -18,6 +18,8 @@
 
 ## 2. Actualitzacions falses i suport tècnic fals
 
+[![Per on arriben les actualitzacions de veritat i les falses](../assets/images/ca/verdadera-falsa.svg){ width="800" loading=lazy }](../assets/images/ca/verdadera-falsa.svg)
+
 És l'ús de la paraula «actualització» com a **esquer**. Les de veritat arriben des de
 **Configuració**, des de la **botiga** o des del **menú del programa**. Desconfia sempre de:
 

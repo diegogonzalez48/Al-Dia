@@ -16,15 +16,7 @@ botigues d'aplicacions, els paquets de Python, les extensions del navegador, l'e
 | 🟡 **2 · Usuari avançat** | Qui ajuda la família o els companys, suport tècnic | Conèixer totes les capes de cada plataforma i les ordres per revisar-les | 4–6 h |
 | 🔴 **3 · Especialista** | Administradors de sistemes i ciberseguretat | Firmware i Secure Boot, capes ocultes, procés professional, laboratoris i scripts | 8–12 h |
 
-```text
- 🟢 Per què ─► Hàbits ─► Avisos ─► Cicle de vida ─► Segona mà
-                             │
- 🟡 Mapa de capes ─► Windows · Ubuntu · AlmaLinux · macOS · iPhone · Android · Samsung
-                             │
- 🟡 Virtualització ─► Maquinari · Proxmox VE · Windows a Proxmox · PBS · TrueNAS
-                             │
- 🔴 Firmware ─► Capes ocultes ─► Procés ─► Laboratoris 1–5
-```
+[![Els tres nivells del curs i les pàgines de cadascun](../assets/images/ca/mapa-curs.svg){ width="800" loading=lazy }](../assets/images/ca/mapa-curs.svg)
 
 !!! tip "Com fer servir el web"
     - Cada pàgina comença amb un requadre **«En 1 minut»** i acaba amb una **autoavaluació**.

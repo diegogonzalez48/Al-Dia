@@ -13,6 +13,8 @@
 
 ## 🟢 Amb suport
 
+[![Any de fi de suport dels sistemes principals](../assets/images/ca/linea-soporte.svg){ width="800" loading=lazy }](../assets/images/ca/linea-soporte.svg)
+
 | Sistema | Fi del suport | Notes |
 | --- | --- | --- |
 | Windows 11 **26H2** | ~oct. 2028 (Home/Pro) · ~oct. 2029 (Enterprise/Education) | Versió actual des del 29/9/2026; arriba com a paquet d'habilitació des de 24H2/25H2 |
@@ -39,7 +41,6 @@
 
 | Sistema | Mor | Què cal fer |
 | --- | --- | --- |
-| **PHP 8.2** | 31/12/2026 | Passar a 8.4 o 8.5 |
 | **Windows Server 2016** | 12/1/2027 | Migrar a 2025 (des de 2019/2022 ja es pot fer per Windows Update) |
 | **Windows 10 Enterprise LTSC 2021** | 12/1/2027 | LTSC 2024 |
 | **Galaxy S22** i **S21 FE** | ~febr. 2027 (ja amb actualitzacions trimestrals) | Planificar el canvi |
@@ -79,7 +80,7 @@
 | Galaxy S21 / S21+ / S21 Ultra | febr. 2026 | Últim pedaç: gener del 2026 |
 | Python 3.9 · 3.10 | oct. 2025 · oct. 2026 | |
 | Node.js 18 · 20 | abr. 2025 · 30/4/2026 | |
-| PHP 8.1 | 31/12/2025 | |
+| PHP 8.1 · **8.2** | 31/12/2025 · **31/12/2026** | Passar a 8.4 o 8.5 |
 | **.NET 8** (LTS) · **.NET 9** | **10/11/2026** | Windows Update encara instal·la l'últim pedaç (8.0.34); cal passar a **.NET 10 LTS** (fins al nov. 2028) |
 | Visual C++ 2005 · 2008 · 2010 Redistributable | 2016 · 2018 · 2020 | Els deixen instal·lats programes antics; si res no els fa servir, desinstal·la'ls |
 

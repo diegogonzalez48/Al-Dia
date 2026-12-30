@@ -7,11 +7,7 @@
 
 ## El cicle
 
-```text
- 1 inventari ─► 2 avisos ─► 3 prioritzar ─► 4 provar ─► 5 desplegar per anells ─► 6 verificar ─► 7 informar
-       ▲                                                                                      │
-       └──────────────────────────── 8 excepcions i mitigacions ◄───────────────────────────────┘
-```
+[![El cicle de vuit passos i els tres anells de desplegament](../../assets/images/ca/anillos.svg){ width="800" loading=lazy }](../../assets/images/ca/anillos.svg)
 
 | Pas | Què es fa | Eines |
 | --- | --- | --- |
