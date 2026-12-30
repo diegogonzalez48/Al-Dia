@@ -123,7 +123,7 @@ desaparecen al apagar. La prueba de calor pone el procesador al máximo: hazla c
     stress-ng --vm 2 --vm-bytes 60% --verify --timeout 300s --metrics-brief   # escribe y relee la RAM 5 minutos
     ```
 
-    La RAM está bien si termina con `successful run completed` y ningún `fail`. Cierra antes tus programas. Es una prueba
+    La RAM está bien si termina con `failed: 0` y `successful run completed`. Cierra antes tus programas. Es una prueba
     rápida: si el equipo se cuelga a veces, pasa **Memtest86+** una noche. El cifrado importa cuando el portátil ya es tuyo.
 === "Windows (administrador)"
     ```powershell
