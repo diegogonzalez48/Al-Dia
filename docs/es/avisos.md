@@ -93,6 +93,8 @@ venderlo, regalarlo o tirarlo**:
 - **Desvincúlalo** de tus cuentas (lista de dispositivos de Google, Apple, Microsoft, el banco y WhatsApp).
 - Llévalo a un **punto limpio** o al programa de recogida del fabricante.
 
+¿Eres tú quien compra? Mira [qué comprobar en un portátil de segunda mano](segunda-mano.md).
+
 ## 8. Lo que te deja sin actualizaciones
 
 - **Root, jailbreak o ROM no oficial**: a menudo bloquean las actualizaciones automáticas (y en Samsung,

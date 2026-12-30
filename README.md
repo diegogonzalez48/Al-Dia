@@ -12,7 +12,7 @@ sistemas con soporte, a punto de morir y muertos.
 
 | Parte | Contenido |
 | --- | --- |
-| 🟢 Nivel 1 | Por qué actualizar, diez hábitos y receta por dispositivo, avisos de seguridad (copias, cifrado, actualizaciones falsas, cadena de suministro, retirar aparatos), ciclo de vida |
+| 🟢 Nivel 1 | Por qué actualizar, diez hábitos y receta por dispositivo, avisos de seguridad (copias, cifrado, actualizaciones falsas, cadena de suministro, retirar aparatos), ciclo de vida, qué comprobar al comprar un portátil de segunda mano |
 | 🟡 Nivel 2 | Mapa de las 12 capas y una página por plataforma |
 | 🟡 Virtualización | Hardware mínimo y controladores antiguos, Proxmox VE 9.3 (VM, contenedores, `pveam`), Windows 11 26H2 y Server 2025 con VirtIO, agente QEMU en VM Linux/Windows y contenedores, discos ZFS independientes (averías, bloqueos y migración), Proxmox Backup Server 4.2, TrueNAS 27 |
 | 🔴 Nivel 3 | Firmware y Secure Boot, capas ocultas, proceso profesional de parcheo |

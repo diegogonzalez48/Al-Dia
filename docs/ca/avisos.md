@@ -93,6 +93,8 @@ vendre'l, regalar-lo o llençar-lo**:
 - **Desvincula'l** dels teus comptes (llista de dispositius de Google, Apple, Microsoft, el banc i WhatsApp).
 - Porta'l a una **deixalleria** o al programa de recollida del fabricant.
 
+Ets tu qui compra? Mira [què cal comprovar en un portàtil de segona mà](segona-ma.md).
+
 ## 8. El que et deixa sense actualitzacions
 
 - **Root, jailbreak o ROM no oficial**: sovint bloquegen les actualitzacions automàtiques (i a Samsung, el
