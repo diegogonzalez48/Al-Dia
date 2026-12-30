@@ -184,13 +184,31 @@ Els límits de bateria, disc i temperatura són **orientatius**, per negociar o 
 3. **Reinstal·la des de zero** amb una imatge oficial, esborrant tot el disc. No et refiïs mai del sistema que porta.
    A Linux, tria una **LTS** i marca el **xifratge del disc**: després és molt més difícil afegir-lo.
 4. **Comprova les dues coses** a Linux: `mokutil --sb-state` ha de dir `SecureBoot enabled`, i a `lsblk -f` hi ha
-   d'aparèixer `crypto_LUKS`.
+   d'aparèixer `crypto_LUKS`. Si vas triar **ZFS xifrat**, mira-ho amb `zfs get encryption,keystatus rpool`: ha de dir
+   `aes-256-gcm` (no `off`) i `available`.
 5. **Actualitza el sistema** i reinicia.
 6. **Firmware una altra vegada** amb `fwupdmgr get-updates`. Si diu que la teva versió és **més nova** que la
    disponible, està bé: LVFS pot anar per darrere del fabricant. No instal·lis l'antiga.
 7. Posa **contrasenya de supervisor** a la BIOS. Desa-la al gestor de contrasenyes: si la perds, et pot costar la placa.
 8. **Desa fora del portàtil** la clau de recuperació del xifratge i la factura.
 9. Passa l'[inventari](laboratoris/lab1-inventari.md) i apunta't la revisió mensual.
+
+!!! warning "No l'emboliquis amb les claus de Secure Boot"
+    A la BIOS hi ha botons amb noms que enganyen:
+
+    | Botó | Què fa | El premo? |
+    | --- | --- | --- |
+    | **Secure Boot: On / Off** | Engega o apaga la protecció, sense esborrar res | Sí |
+    | **Restore Factory Keys** | Torna a posar les claus del fabricant | Només per reparar |
+    | **Reset to Setup Mode** | **Esborra la clau principal**: encara que digui «On», ja no protegeix | No |
+    | **Clear All Secure Boot Keys** | **Esborra totes les claus** | No |
+
+    - **Memtest86+ no arrenca?** Posa Secure Boot en **Off**, passa la prova i torna a **On**. No toquis les claus.
+    - **`mokutil --sb-state` diu `Platform is in Setup Mode`?** Entra a la BIOS, **Restore Factory Keys**, comprova que el
+      mode passa a **User Mode**, deixa Secure Boot en **On** i desa.
+    - **Després de restaurar**, passa `fwupdmgr refresh` i `fwupdmgr update`: torna una llista de bloqueig (**dbx**) antiga i
+      cal actualitzar-la.
+    - Si el disc es desbloqueja sol amb el **TPM** o fas servir BitLocker, tingues abans la **clau de recuperació**: te la pot demanar.
 
 !!! tip "Ja has esborrat Windows i falta un firmware que només surt per a Windows?"
     No cal reinstal·lar-lo al portàtil: arrenca un **Windows instal·lat en un SSD extern**, instal·la el paquet del

@@ -184,13 +184,31 @@ Los límites de batería, disco y temperatura son **orientativos**, para negocia
 3. **Reinstala desde cero** con una imagen oficial, borrando el disco entero. Nunca te fíes del sistema que trae.
    En Linux, elige una **LTS** y marca el **cifrado del disco**: después es mucho más difícil añadirlo.
 4. **Comprueba las dos cosas** en Linux: `mokutil --sb-state` debe decir `SecureBoot enabled`, y en `lsblk -f` debe
-   aparecer `crypto_LUKS`.
+   aparecer `crypto_LUKS`. Si elegiste **ZFS cifrado**, míralo con `zfs get encryption,keystatus rpool`: debe decir
+   `aes-256-gcm` (no `off`) y `available`.
 5. **Actualiza el sistema** y reinicia.
 6. **Firmware otra vez** con `fwupdmgr get-updates`. Si dice que tu versión es **más nueva** que la disponible, está
    bien: LVFS puede ir por detrás del fabricante. No instales la antigua.
 7. Pon **contraseña de supervisor** en la BIOS. Guárdala en tu gestor de contraseñas: si la pierdes, puede costarte la placa.
 8. **Guarda fuera del portátil** la clave de recuperación del cifrado y la factura.
 9. Pasa el [inventario](laboratorios/lab1-inventario.md) y apunta la revisión mensual.
+
+!!! warning "No la líes con las claves de Secure Boot"
+    En la BIOS hay botones con nombres que engañan:
+
+    | Botón | Qué hace | ¿Pulsarlo? |
+    | --- | --- | --- |
+    | **Secure Boot: On / Off** | Enciende o apaga la protección, sin borrar nada | Sí |
+    | **Restore Factory Keys** | Vuelve a poner las claves del fabricante | Solo para reparar |
+    | **Reset to Setup Mode** | **Borra la clave principal**: aunque ponga «On», ya no protege | No |
+    | **Clear All Secure Boot Keys** | **Borra todas las claves** | No |
+
+    - **¿Memtest86+ no arranca?** Pon Secure Boot en **Off**, pasa la prueba y vuelve a **On**. No toques las claves.
+    - **¿`mokutil --sb-state` dice `Platform is in Setup Mode`?** Entra en la BIOS, **Restore Factory Keys**, comprueba que
+      el modo pasa a **User Mode**, deja Secure Boot en **On** y guarda.
+    - **Después de restaurar**, pasa `fwupdmgr refresh` y `fwupdmgr update`: vuelve una lista de bloqueo (**dbx**) antigua y
+      hay que actualizarla.
+    - Si el disco se desbloquea solo con el **TPM** o usas BitLocker, ten antes la **clave de recuperación**: te la puede pedir.
 
 !!! tip "¿Ya has borrado Windows y falta un firmware que solo sale para Windows?"
     No hace falta reinstalarlo en el portátil: arranca un **Windows instalado en un SSD externo**, instala el paquete del
