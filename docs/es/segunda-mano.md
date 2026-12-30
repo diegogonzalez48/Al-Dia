@@ -116,7 +116,7 @@ desaparecen al apagar. La prueba de calor pone el procesador al máximo: hazla c
     frío pero la velocidad (MHz) es muy baja, no está bien refrigerado: está **frenado** (modo de energía o cargador flojo).
 === "Linux: cifrado y RAM"
     ```bash
-    lsblk -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS               # ¿sale crypto_LUKS? = cifrado
+    lsblk -e7 -o NAME,TYPE,FSTYPE,SIZE,MOUNTPOINTS           # ¿sale crypto_LUKS? = cifrado
     cat /sys/class/tpm/tpm0/tpm_version_major                # 2 = TPM 2.0
     systemctl --failed --no-pager                            # 0 = ningún servicio ha fallado
     sudo apt install -y stress-ng
@@ -124,7 +124,7 @@ desaparecen al apagar. La prueba de calor pone el procesador al máximo: hazla c
     ```
 
     La RAM está bien si termina con `failed: 0` y `successful run completed`. Cierra antes tus programas. Es una prueba
-    rápida: si el equipo se cuelga a veces, pasa **Memtest86+** una noche. El cifrado importa cuando el portátil ya es tuyo.
+    rápida y parcial (solo revisa parte de la RAM libre): si el equipo se cuelga a veces, pasa **Memtest86+** una noche. El cifrado importa cuando el portátil ya es tuyo.
 === "Windows (administrador)"
     ```powershell
     # Consola de PowerShell como ADMINISTRADOR. Solo crea un informe de batería en la carpeta temporal
@@ -191,6 +191,15 @@ Los límites de batería, disco y temperatura son **orientativos**, para negocia
 7. Pon **contraseña de supervisor** en la BIOS. Guárdala en tu gestor de contraseñas: si la pierdes, puede costarte la placa.
 8. **Guarda fuera del portátil** la clave de recuperación del cifrado y la factura.
 9. Pasa el [inventario](laboratorios/lab1-inventario.md) y apunta la revisión mensual.
+
+!!! tip "¿Ya has borrado Windows y falta un firmware que solo sale para Windows?"
+    No hace falta reinstalarlo en el portátil: arranca un **Windows instalado en un SSD externo**, instala el paquete del
+    fabricante para **tu modelo exacto**, reinicia y desconecta el SSD. Probado con el Intel ME de un ThinkPad L14 Gen 2.
+
+    - Si Windows ofrece **formatear o inicializar** el disco interno, di que **no**: no entiende el cifrado de Linux y lo borrarías.
+    - Ten a mano la clave del cifrado y el cargador enchufado.
+    - No guardes nada privado en ese SSD si no está cifrado.
+    - De vuelta en Linux, comprueba la versión con las órdenes de la pestaña de firmware.
 
 !!! danger "Firmware: solo el de tu modelo exacto"
     Nunca instales el paquete de un modelo «casi igual», aunque tenga el mismo número de versión. Portátil
