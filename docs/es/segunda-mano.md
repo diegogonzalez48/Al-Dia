@@ -178,15 +178,19 @@ Los límites de batería, disco y temperatura son **orientativos**, para negocia
 1. **Actualiza el firmware antes de borrar Windows.** Con la herramienta del fabricante (Lenovo Vantage, Dell
    Command Update, HP Support Assistant): BIOS, SSD, Thunderbolt e **Intel ME**. Algunos fabricantes publican esos
    paquetes solo para Windows, y la **BIOS y el Intel ME suelen ir por separado**.
-2. **Reinstala desde cero** con una imagen oficial, borrando el disco entero. Nunca te fíes del sistema que trae.
-   En Linux, elige una **LTS** y marca el **cifrado del disco**.
-3. **Actualiza el sistema** y reinicia.
-4. **Firmware otra vez** con `fwupdmgr get-updates`. Si dice que tu versión es **más nueva** que la disponible, está
+2. **Activa Secure Boot antes de reinstalar.** Entra en la BIOS al encender (F1 en Lenovo, F2 en Dell, F10 en HP),
+   *Security → Secure Boot → On*, y guarda. No borres claves ni uses «Setup Mode». Si no vas a reinstalar y el disco ya
+   está cifrado, ten antes a mano la **clave de recuperación**.
+3. **Reinstala desde cero** con una imagen oficial, borrando el disco entero. Nunca te fíes del sistema que trae.
+   En Linux, elige una **LTS** y marca el **cifrado del disco**: después es mucho más difícil añadirlo.
+4. **Comprueba las dos cosas** en Linux: `mokutil --sb-state` debe decir `SecureBoot enabled`, y en `lsblk -f` debe
+   aparecer `crypto_LUKS`.
+5. **Actualiza el sistema** y reinicia.
+6. **Firmware otra vez** con `fwupdmgr get-updates`. Si dice que tu versión es **más nueva** que la disponible, está
    bien: LVFS puede ir por detrás del fabricante. No instales la antigua.
-5. **Activa Secure Boot** y pon **contraseña de supervisor** en la BIOS. Guárdala en tu gestor de contraseñas: si la
-   pierdes, puede costarte la placa.
-6. **Guarda fuera del portátil** la clave de recuperación del cifrado y la factura.
-7. Pasa el [inventario](laboratorios/lab1-inventario.md) y apunta la revisión mensual.
+7. Pon **contraseña de supervisor** en la BIOS. Guárdala en tu gestor de contraseñas: si la pierdes, puede costarte la placa.
+8. **Guarda fuera del portátil** la clave de recuperación del cifrado y la factura.
+9. Pasa el [inventario](laboratorios/lab1-inventario.md) y apunta la revisión mensual.
 
 !!! danger "Firmware: solo el de tu modelo exacto"
     Nunca instales el paquete de un modelo «casi igual», aunque tenga el mismo número de versión. Portátil

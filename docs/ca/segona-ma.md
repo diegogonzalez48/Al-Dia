@@ -178,15 +178,19 @@ Els límits de bateria, disc i temperatura són **orientatius**, per negociar o 
 1. **Actualitza el firmware abans d'esborrar Windows.** Amb l'eina del fabricant (Lenovo Vantage, Dell Command
    Update, HP Support Assistant): BIOS, SSD, Thunderbolt i **Intel ME**. Alguns fabricants publiquen aquests paquets
    només per a Windows, i la **BIOS i l'Intel ME solen anar per separat**.
-2. **Reinstal·la des de zero** amb una imatge oficial, esborrant tot el disc. No et refiïs mai del sistema que porta.
-   A Linux, tria una **LTS** i marca el **xifratge del disc**.
-3. **Actualitza el sistema** i reinicia.
-4. **Firmware una altra vegada** amb `fwupdmgr get-updates`. Si diu que la teva versió és **més nova** que la
+2. **Activa Secure Boot abans de reinstal·lar.** Entra a la BIOS en engegar (F1 a Lenovo, F2 a Dell, F10 a HP),
+   *Security → Secure Boot → On*, i desa. No esborris claus ni facis servir «Setup Mode». Si no has de reinstal·lar i el
+   disc ja està xifrat, tingues abans a mà la **clau de recuperació**.
+3. **Reinstal·la des de zero** amb una imatge oficial, esborrant tot el disc. No et refiïs mai del sistema que porta.
+   A Linux, tria una **LTS** i marca el **xifratge del disc**: després és molt més difícil afegir-lo.
+4. **Comprova les dues coses** a Linux: `mokutil --sb-state` ha de dir `SecureBoot enabled`, i a `lsblk -f` hi ha
+   d'aparèixer `crypto_LUKS`.
+5. **Actualitza el sistema** i reinicia.
+6. **Firmware una altra vegada** amb `fwupdmgr get-updates`. Si diu que la teva versió és **més nova** que la
    disponible, està bé: LVFS pot anar per darrere del fabricant. No instal·lis l'antiga.
-5. **Activa Secure Boot** i posa **contrasenya de supervisor** a la BIOS. Desa-la al gestor de contrasenyes: si la
-   perds, et pot costar la placa.
-6. **Desa fora del portàtil** la clau de recuperació del xifratge i la factura.
-7. Passa l'[inventari](laboratoris/lab1-inventari.md) i apunta't la revisió mensual.
+7. Posa **contrasenya de supervisor** a la BIOS. Desa-la al gestor de contrasenyes: si la perds, et pot costar la placa.
+8. **Desa fora del portàtil** la clau de recuperació del xifratge i la factura.
+9. Passa l'[inventari](laboratoris/lab1-inventari.md) i apunta't la revisió mensual.
 
 !!! danger "Firmware: només el del teu model exacte"
     No instal·lis mai el paquet d'un model «gairebé igual», encara que tingui el mateix número de versió. Portàtil
